@@ -81,14 +81,15 @@ class _PromoCarouselState extends State<PromoCarousel> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    // На планшете баннер ниже (не на весь экран), при крупном шрифте — выше,
-    // чтобы заголовок помещался.
-    final wide = MediaQuery.sizeOf(context).width >= 600;
+    // Высота — половина ширины, но не больше 220 (на планшете баннер не
+    // занимает весь экран). При крупном шрифте выше, чтобы влез заголовок.
+    final width = MediaQuery.sizeOf(context).width;
     final scale = MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.6);
+    final height = (width / 2).clamp(0.0, 220.0) * scale;
     return Column(
       children: [
-        AspectRatio(
-          aspectRatio: (wide ? 16 / 5 : 16 / 8) / scale,
+        SizedBox(
+          height: height,
           child: PageView.builder(
             controller: _controller,
             itemCount: kPromos.length,
