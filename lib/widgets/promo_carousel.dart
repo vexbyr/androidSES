@@ -22,19 +22,19 @@ class Promo {
 
 const List<Promo> kPromos = [
   Promo(
-    title: 'Зимний дроп 2026',
+    title: 'Зимний дроп\n2026',
     subtitle: 'Худи, свитшоты и бини в цветах Нархоза',
     imageUrl: 'https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=900&q=80&fm=jpg&fit=crop',
     category: 'apparel',
   ),
   Promo(
-    title: '\u221215% на худи',
+    title: '\u221215%\nна худи',
     subtitle: 'Только до конца сессии',
     imageUrl: 'https://images.unsplash.com/photo-1655141559697-f927ed68170c?w=900&q=80&fm=jpg&fit=crop',
     category: 'apparel',
   ),
   Promo(
-    title: 'Мерч к выпускному',
+    title: 'Мерч к\nвыпускному',
     subtitle: 'Подарки, которые останутся на память',
     imageUrl: 'https://images.unsplash.com/photo-1574365569389-a10d488ca3fb?w=900&q=80&fm=jpg&fit=crop',
     category: 'accessories',
@@ -162,11 +162,15 @@ class _PromoBanner extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Flexible(
+                      // Переносы в заголовке заданы вручную (\n). Если строка не
+                      // влезает (узкий экран, крупный шрифт), текст уменьшается,
+                      // а не рвёт слово посередине.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
                         child: Text(
                           promo.title,
                           maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                           style: text.titleLarge?.copyWith(
                             color: Colors.white,
                             height: 1.15,

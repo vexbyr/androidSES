@@ -19,9 +19,9 @@ class MainShell extends StatelessWidget {
       value: dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Scaffold(
         body: shell,
-        // Подписи вкладок короткие и важные: не даём им переноситься при шрифте ×1.5.
+        // Подписи вкладок не масштабируем: «Избранное» иначе переносится на 360dp.
         bottomNavigationBar: MediaQuery.withClampedTextScaling(
-          maxScaleFactor: 1.2,
+          maxScaleFactor: 1.0,
           child: NavigationBar(
             selectedIndex: shell.currentIndex,
             // Повторное нажатие на активную вкладку возвращает на её корень.

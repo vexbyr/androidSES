@@ -313,11 +313,16 @@ class _Row extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             flex: 2,
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: (bold ? priceStyle(context) : text.bodyLarge)?.copyWith(
-                color: color,
+            // Сумма в одну строку: при нехватке места уменьшается, а не переносится.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerRight,
+              child: Text(
+                value,
+                maxLines: 1,
+                style: (bold ? priceStyle(context) : text.bodyLarge)?.copyWith(
+                  color: color,
+                ),
               ),
             ),
           ),
