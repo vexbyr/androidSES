@@ -57,11 +57,11 @@ void main() {
     );
   });
 
-  testWidgets('переключение темы в настройках', (tester) async {
+  testWidgets('переключение темы в профиле', (tester) async {
     await startApp(tester);
     await pumpUntilFound(tester, find.byType(ProductCard));
 
-    await tester.tap(find.text('Настройки'));
+    await tester.tap(find.text('Профиль'));
     await tester.pumpAndSettle();
     expect(
       Theme.of(tester.element(find.text('Тёмная тема'))).brightness,

@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/product.dart';
+import '../../providers/cart_provider.dart';
 import '../../providers/favorites_provider.dart';
 import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
 import '../../utils/format.dart';
+import '../../widgets/empty_state.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/favorite_button.dart';
 import '../../widgets/loading_view.dart';
@@ -29,6 +32,26 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     });
   }
 
+  /// Товар с размерами открываем (нужно выбрать размер), остальное — сразу в корзину.
+  void _quickAdd(Product product) {
+    if (product.hasSizes) {
+      context.push('/product/${product.id}');
+      return;
+    }
+    context.read<CartProvider>().add(product);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: const Text('Добавлено в корзину'),
+          action: SnackBarAction(
+            label: 'Корзина',
+            onPressed: () => context.go('/cart'),
+          ),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     final products = context.watch<ProductProvider>();
@@ -48,47 +71,30 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
           ),
           LoadState.success =>
             favorites.isEmpty
-                ? const _EmptyFavorites()
+                ? EmptyState(
+                    icon: Icons.favorite_border_rounded,
+                    title: 'Здесь пока пусто',
+                    text: 'Нажмите на сердечко у товара — он появится здесь.',
+                    action: 'В каталог',
+                    onAction: () => context.go('/'),
+                  )
                 : GridView.builder(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
                     gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 220,
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 12,
+                      maxCrossAxisExtent: 240,
+                      mainAxisSpacing: 14,
+                      crossAxisSpacing: 14,
                       childAspectRatio: cardAspectRatio(context),
                     ),
                     itemCount: favorites.length,
                     itemBuilder: (context, i) => ProductCard(
                       product: favorites[i],
+                      onQuickAdd: () => _quickAdd(favorites[i]),
                       topRight: FavoriteButton(productId: favorites[i].id),
                       onTap: () => context.push('/product/${favorites[i].id}'),
                     ),
                   ),
         },
-      ),
-    );
-  }
-}
-
-class _EmptyFavorites extends StatelessWidget {
-  const _EmptyFavorites();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Center(
-      child: Padding(
-        padding: EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.favorite_border, size: 64),
-            SizedBox(height: 12),
-            Text(
-              'Пока ничего нет.\nНажмите на сердечко у товара.',
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
       ),
     );
   }

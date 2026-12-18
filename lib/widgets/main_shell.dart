@@ -38,9 +38,9 @@ class MainShell extends StatelessWidget {
             label: 'Корзина',
           ),
           NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings),
-            label: 'Настройки',
+            icon: Icon(Icons.person_outline_rounded),
+            selectedIcon: Icon(Icons.person_rounded),
+            label: 'Профиль',
           ),
         ],
       ),

@@ -34,3 +34,7 @@ const String kPickupAddress = 'Самовывоз в кампусе, Джанд�
 
 /// Web API Key проекта Firebase (нужен для входа через Firebase Auth REST).
 const String kFirebaseWebApiKey = 'AIzaSyAdvcjJwzcDjlmh8vQs3Pzi6jBlpGSNnt0';
+
+/// Показывается в «О приложении». Держим в синхроне с version в pubspec.yaml.
+const String kAppVersion = '1.1.0';
+const String kRepoUrl = 'https://github.com/vexbyr/androidSES';

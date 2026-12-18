@@ -8,8 +8,8 @@ import '../screens/favorites/favorites_screen.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/orders/orders_screen.dart';
 import '../screens/product_detail/product_detail_screen.dart';
-import '../screens/settings/login_screen.dart';
-import '../screens/settings/settings_screen.dart';
+import '../screens/profile/login_screen.dart';
+import '../screens/profile/profile_screen.dart';
 import '../widgets/main_shell.dart';
 
 final GlobalKey<NavigatorState> _rootKey = GlobalKey<NavigatorState>();
@@ -41,10 +41,7 @@ final GoRouter appRouter = GoRouter(
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(
-              path: '/settings',
-              builder: (_, _) => const SettingsScreen(),
-            ),
+            GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
           ],
         ),
       ],
