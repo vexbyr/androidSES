@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../screens/cart/cart_screen.dart';
+import '../screens/checkout/checkout_screen.dart';
+import '../screens/checkout/order_success_screen.dart';
 import '../screens/favorites/favorites_screen.dart';
 import '../screens/home/home_screen.dart';
+import '../screens/orders/orders_screen.dart';
 import '../screens/product_detail/product_detail_screen.dart';
 import '../screens/settings/login_screen.dart';
 import '../screens/settings/settings_screen.dart';
@@ -55,6 +58,22 @@ final GoRouter appRouter = GoRouter(
         // Ключ по id: при новой ссылке на другой товар State создаётся заново.
         return ProductDetailScreen(key: ValueKey(id), productId: id);
       },
+    ),
+    GoRoute(
+      path: '/checkout',
+      parentNavigatorKey: _rootKey,
+      builder: (_, _) => const CheckoutScreen(),
+    ),
+    GoRoute(
+      path: '/order/:id',
+      parentNavigatorKey: _rootKey,
+      builder: (context, state) =>
+          OrderSuccessScreen(orderId: state.pathParameters['id'] ?? ''),
+    ),
+    GoRoute(
+      path: '/orders',
+      parentNavigatorKey: _rootKey,
+      builder: (_, _) => const OrdersScreen(),
     ),
     GoRoute(
       path: '/login',

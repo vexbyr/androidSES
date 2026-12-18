@@ -5,6 +5,7 @@ import 'app.dart';
 import 'providers/auth_provider.dart';
 import 'providers/cart_provider.dart';
 import 'providers/favorites_provider.dart';
+import 'providers/order_provider.dart';
 import 'providers/product_provider.dart';
 import 'providers/theme_provider.dart';
 import 'services/api_service.dart';
@@ -36,6 +37,7 @@ Future<void> main() async {
         ChangeNotifierProvider(
           create: (_) => FavoritesProvider(storage: storage),
         ),
+        ChangeNotifierProvider(create: (_) => OrderProvider(storage: storage)),
       ],
       child: const NarxozStoreApp(),
     ),
