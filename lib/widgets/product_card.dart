@@ -56,8 +56,8 @@ class ProductCard extends StatelessWidget {
                       top: 8,
                       child: _DiscountBadge(percent: product.discountPercent),
                     ),
-                  if (topRight != null)
-                    Positioned(right: 4, top: 4, child: topRight!),
+                  if (topRight case final corner?)
+                    Positioned(right: 4, top: 4, child: corner),
                 ],
               ),
             ),
