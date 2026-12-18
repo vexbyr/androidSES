@@ -31,14 +31,17 @@ void main() {
     await startApp(tester);
     await pumpUntilFound(tester, find.byType(ProductCard));
     expect(find.byType(ProductCard), findsWidgets);
-    expect(find.text('Худи Narxoz Classic'), findsOneWidget);
+    // Товар может быть и в «Хитах», и в общей сетке.
+    expect(find.text('Худи Narxoz Classic'), findsWidgets);
   });
 
   testWidgets('товар → размер → в корзину → бейдж = 1', (tester) async {
     await startApp(tester);
     await pumpUntilFound(tester, find.byType(ProductCard));
 
-    await tester.tap(find.text('Худи Narxoz Classic'));
+    final card = find.text('Худи Narxoz Classic').first;
+    await tester.ensureVisible(card);
+    await tester.tap(card);
     await tester.pumpAndSettle();
     expect(find.text('Размер'), findsOneWidget);
 

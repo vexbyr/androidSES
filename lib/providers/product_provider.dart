@@ -43,6 +43,13 @@ class ProductProvider extends ChangeNotifier {
     }).toList();
   }
 
+  /// «Хиты»: товары в наличии с самым высоким рейтингом.
+  List<Product> get hits {
+    final list = _products.where((p) => p.inStock).toList()
+      ..sort((a, b) => b.rating.compareTo(a.rating));
+    return list.take(8).toList();
+  }
+
   /// Часть отфильтрованного списка, которая сейчас показана на экране.
   List<Product> get visibleProducts =>
       filteredProducts.take(_visibleCount).toList();
