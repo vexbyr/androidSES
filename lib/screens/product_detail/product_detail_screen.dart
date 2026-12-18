@@ -58,7 +58,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     final product = _product;
     return Scaffold(
       appBar: AppBar(
-        title: Text(product?.title ?? 'Товар'),
+        // При открытии по deep link стека нет: «назад» ведёт на главную.
+        leading: IconButton(
+          tooltip: 'Назад',
+          icon: const BackButtonIcon(),
+          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
+        ),
+        title: Text(
+          product?.title ?? 'Товар',
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
         actions: [
           if (product != null) FavoriteButton(productId: product.id),
           IconButton(
