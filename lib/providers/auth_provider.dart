@@ -22,10 +22,14 @@ class AuthProvider extends ChangeNotifier {
 
   /// Вызывается при старте: если токен есть в защищённом хранилище, сессия восстановлена.
   Future<void> restore() async {
-    final token = await _secure.readToken();
-    if (token != null && token.isNotEmpty) {
-      _email = await _secure.readEmail() ?? 'Пользователь';
-      notifyListeners();
+    try {
+      final token = await _secure.readToken();
+      if (token != null && token.isNotEmpty) {
+        _email = await _secure.readEmail() ?? 'Пользователь';
+        notifyListeners();
+      }
+    } catch (_) {
+      // Сессию восстановить не удалось: остаёмся гостем.
     }
   }
 

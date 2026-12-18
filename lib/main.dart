@@ -15,10 +15,20 @@ import 'services/storage_service.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Хранилище читаем до runApp: корзина и тема готовы к первому кадру.
-  final storage = await StorageService.create();
+  StorageService storage;
+  try {
+    storage = await StorageService.create();
+  } catch (_) {
+    storage = StorageService(null);
+  }
   final api = ApiService();
   final auth = AuthProvider(AuthService(), SecureStorageService());
-  await auth.restore();
+  try {
+    // Таймаут: зависшее защищённое хранилище не должно держать сплэш.
+    await auth.restore().timeout(const Duration(seconds: 3));
+  } catch (_) {
+    // Без сессии приложение работает как гостевое.
+  }
   runApp(
     MultiProvider(
       providers: [
