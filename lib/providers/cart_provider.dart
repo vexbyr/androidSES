@@ -84,6 +84,23 @@ class CartProvider extends ChangeNotifier {
     _changed();
   }
 
+  /// Подменяет сохранённые копии товаров свежими из каталога (фото, цена,
+  /// остаток). Количество не больше нового остатка; закончившиеся не трогаем.
+  void syncWith(List<Product> catalog) {
+    final byId = {for (final p in catalog) p.id: p};
+    var changed = false;
+    for (var i = 0; i < _items.length; i++) {
+      final fresh = byId[_items[i].product.id];
+      if (fresh == null || identical(fresh, _items[i].product)) continue;
+      final qty = fresh.stock > 0
+          ? _items[i].quantity.clamp(1, fresh.stock)
+          : _items[i].quantity;
+      _items[i] = CartItem(product: fresh, size: _items[i].size, quantity: qty);
+      changed = true;
+    }
+    if (changed) _changed();
+  }
+
   /// Возвращает позицию на прежнее место (кнопка «Отменить» после свайпа).
   void restore(int index, CartItem item) {
     _items.insert(index.clamp(0, _items.length), item);

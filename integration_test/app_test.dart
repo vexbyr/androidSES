@@ -39,14 +39,18 @@ void main() {
     await startApp(tester);
     await pumpUntilFound(tester, find.byType(ProductCard));
 
-    final card = find.text('Худи Narxoz Classic').first;
+    // .last — карточка в общей сетке (первая может быть в «Хитах» за краем экрана).
+    // pumpAndSettle не подходит: промо-карусель и skeleton анимируются бесконечно.
+    final card = find.text('Худи Narxoz Classic').last;
     await tester.ensureVisible(card);
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(card);
-    await tester.pumpAndSettle();
-    expect(find.text('Размер'), findsOneWidget);
+    await pumpUntilFound(tester, find.text('Размер'));
+    await tester.pump(const Duration(milliseconds: 500));
 
+    await tester.ensureVisible(find.text('M'));
     await tester.tap(find.text('M'));
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('В корзину'));
     await tester.pump(const Duration(milliseconds: 500));
 

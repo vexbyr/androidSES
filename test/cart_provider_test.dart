@@ -125,4 +125,30 @@ void main() {
     expect(cart.items.first.key, removed.key);
     expect(cart.items, hasLength(2));
   });
+
+  test('syncWith подменяет фото и цену свежими из каталога', () {
+    final cart = CartProvider();
+    cart.add(
+      Product.fromJson({
+        'id': 'h',
+        'title': 'Худи',
+        'price': 100,
+        'stock': 5,
+        'thumbnail': 'old.png',
+      }),
+    );
+    cart.increment('h|');
+    cart.syncWith([
+      Product.fromJson({
+        'id': 'h',
+        'title': 'Худи',
+        'price': 90,
+        'stock': 1,
+        'thumbnail': 'new.jpg',
+      }),
+    ]);
+    expect(cart.items.single.product.thumbnail, 'new.jpg');
+    expect(cart.items.single.quantity, 1); // не больше нового остатка
+    expect(cart.totalPrice, 90);
+  });
 }
