@@ -1,3 +1,4 @@
+import '../utils/constants.dart';
 import 'cart_item.dart';
 
 /// Способ получения заказа.
@@ -28,6 +29,14 @@ class Order {
   final String address;
 
   double get total => subtotal + deliveryFee;
+
+  /// Единственное место, где считается доставка: самовывоз бесплатный,
+  /// курьер — бесплатно от [kFreeDeliveryFrom], иначе [kDeliveryFee].
+  static double deliveryFeeFor(double subtotal, DeliveryMethod method) {
+    if (subtotal <= 0 || method == DeliveryMethod.pickup) return 0;
+    return subtotal >= kFreeDeliveryFrom ? 0 : kDeliveryFee;
+  }
+
   int get itemCount => items.fold(0, (sum, i) => sum + i.quantity);
 
   factory Order.fromJson(Map<String, dynamic> json) {

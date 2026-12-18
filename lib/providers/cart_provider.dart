@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 import '../models/cart_item.dart';
+import '../models/order.dart';
 import '../models/product.dart';
 import '../services/storage_service.dart';
 import '../utils/constants.dart';
@@ -30,9 +31,9 @@ class CartProvider extends ChangeNotifier {
     return sum + math.max(0, old - i.product.price) * i.quantity;
   });
 
-  /// Доставка бесплатна от [kFreeDeliveryFrom], иначе [kDeliveryFee].
+  /// Стоимость курьерской доставки (самовывоз всегда бесплатный).
   double get deliveryFee =>
-      isEmpty || totalPrice >= kFreeDeliveryFrom ? 0 : kDeliveryFee;
+      Order.deliveryFeeFor(totalPrice, DeliveryMethod.courier);
 
   /// Сколько осталось добрать до бесплатной доставки.
   double get leftForFreeDelivery => math.max(0, kFreeDeliveryFrom - totalPrice);

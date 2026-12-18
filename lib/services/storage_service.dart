@@ -35,9 +35,7 @@ class StorageService {
     if (raw == null) return [];
     try {
       final list = jsonDecode(raw) as List<dynamic>;
-      return list
-          .map((e) => CartItem.fromJson(e as Map<String, dynamic>))
-          .toList();
+      return _parseEach(list, CartItem.fromJson);
     } catch (_) {
       return [];
     }
@@ -72,9 +70,7 @@ class StorageService {
     if (raw == null) return [];
     try {
       final list = jsonDecode(raw) as List<dynamic>;
-      return list
-          .map((e) => Order.fromJson(e as Map<String, dynamic>))
-          .toList();
+      return _parseEach(list, Order.fromJson);
     } catch (_) {
       return [];
     }
@@ -85,5 +81,21 @@ class StorageService {
       kPrefsOrders,
       jsonEncode(orders.map((o) => o.toJson()).toList()),
     );
+  }
+
+  /// Разбираем каждую запись отдельно: одна битая позиция не стирает остальные.
+  static List<T> _parseEach<T>(
+    List<dynamic> list,
+    T Function(Map<String, dynamic>) fromJson,
+  ) {
+    final result = <T>[];
+    for (final e in list) {
+      try {
+        result.add(fromJson(e as Map<String, dynamic>));
+      } catch (_) {
+        // пропускаем только эту запись
+      }
+    }
+    return result;
   }
 }

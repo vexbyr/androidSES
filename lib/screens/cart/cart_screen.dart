@@ -270,7 +270,7 @@ class _Summary extends StatelessWidget {
                 color: theme.colorScheme.primary,
               ),
             _Row(
-              'Доставка',
+              'Доставка курьером',
               delivery == 0 ? 'Бесплатно' : formatPrice(delivery),
             ),
             Text(
@@ -308,10 +308,13 @@ class _Row extends StatelessWidget {
             child: Text(label, style: bold ? text.titleMedium : text.bodyLarge),
           ),
           const SizedBox(width: 12),
-          Text(
-            value,
-            style: (bold ? priceStyle(context) : text.bodyLarge)?.copyWith(
-              color: color,
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: (bold ? priceStyle(context) : text.bodyLarge)?.copyWith(
+                color: color,
+              ),
             ),
           ),
         ],

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:narxoz_store/models/cart_item.dart';
 import 'package:narxoz_store/models/order.dart';
@@ -90,5 +92,30 @@ void main() {
     SharedPreferences.setMockInitialValues({'orders': '{не json'});
     final prefs = await SharedPreferences.getInstance();
     expect(OrderProvider(storage: StorageService(prefs)).orders, isEmpty);
+  });
+
+  test('deliveryFeeFor: самовывоз 0, курьер 1500 до порога и 0 от порога', () {
+    expect(Order.deliveryFeeFor(5000, DeliveryMethod.pickup), 0);
+    expect(Order.deliveryFeeFor(5000, DeliveryMethod.courier), 1500);
+    expect(Order.deliveryFeeFor(20000, DeliveryMethod.courier), 0);
+    expect(Order.deliveryFeeFor(0, DeliveryMethod.courier), 0);
+  });
+
+  test('одна битая запись не стирает остальную историю', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final storage = StorageService(prefs);
+    final good = OrderProvider(clock: () => _time).place(
+      items: [CartItem(product: _product('a', 3000))],
+      name: 'Ия',
+      phone: '87071234567',
+      method: DeliveryMethod.pickup,
+    );
+    await prefs.setString(
+      'orders',
+      '[${'{"items": 5}'}, ${jsonEncode(good.toJson())}]',
+    );
+    final orders = storage.loadOrders();
+    expect(orders.map((o) => o.id), contains(good.id));
   });
 }

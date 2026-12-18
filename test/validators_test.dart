@@ -23,6 +23,7 @@ void main() {
       expect(Validators.phone(''), isNotNull);
       expect(Validators.phone('12345'), isNotNull);
       expect(Validators.phone('+1 707 123 45 67'), isNotNull);
+      expect(Validators.phone('80000000000'), isNotNull);
     });
   });
 

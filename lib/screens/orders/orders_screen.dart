@@ -68,7 +68,12 @@ class _OrderCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Text(formatPrice(item.total)),
+                  Flexible(
+                    child: Text(
+                      formatPrice(item.total),
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
                 ],
               ),
             ),

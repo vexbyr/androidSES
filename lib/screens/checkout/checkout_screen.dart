@@ -24,14 +24,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final _name = TextEditingController();
   final _phone = TextEditingController();
   final _address = TextEditingController();
-  DeliveryMethod _method = DeliveryMethod.pickup;
+  // По умолчанию курьер: итог совпадает с корзиной, самовывоз его уменьшает.
+  DeliveryMethod _method = DeliveryMethod.courier;
 
   @override
   void initState() {
     super.initState();
     // Если вошёл — подставляем имя из email, чтобы меньше печатать.
-    final email = context.read<AuthProvider>().email;
-    if (email != null) _name.text = email.split('@').first;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final email = context.read<AuthProvider>().email;
+      if (email != null && _name.text.isEmpty) {
+        _name.text = email.split('@').first;
+      }
+    });
   }
 
   @override
@@ -62,10 +67,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final theme = Theme.of(context);
     final subtotal = context.select<CartProvider, double>((c) => c.totalPrice);
     final count = context.select<CartProvider, int>((c) => c.totalCount);
-    final delivery =
-        _method == DeliveryMethod.pickup || subtotal >= kFreeDeliveryFrom
-        ? 0.0
-        : kDeliveryFee;
+    final delivery = Order.deliveryFeeFor(subtotal, _method);
     return Scaffold(
       appBar: AppBar(title: const Text('Оформление')),
       bottomNavigationBar: SafeArea(
@@ -123,17 +125,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 child: const Column(
                   children: [
                     _MethodTile(
-                      value: DeliveryMethod.pickup,
-                      icon: Icons.storefront_outlined,
-                      title: kPickupAddress,
-                      subtitle: 'Бесплатно · завтра после 12:00',
-                    ),
-                    SizedBox(height: 10),
-                    _MethodTile(
                       value: DeliveryMethod.courier,
                       icon: Icons.local_shipping_outlined,
                       title: 'Доставка',
                       subtitle: 'По Алматы · 1–2 дня',
+                    ),
+                    SizedBox(height: 10),
+                    _MethodTile(
+                      value: DeliveryMethod.pickup,
+                      icon: Icons.storefront_outlined,
+                      title: kPickupAddress,
+                      subtitle: 'Бесплатно · завтра после 12:00',
                     ),
                   ],
                 ),
@@ -203,12 +205,14 @@ class _MethodTile extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final selected =
         RadioGroup.maybeOf<DeliveryMethod>(context)?.groupValue == value;
-    return AnimatedContainer(
-      duration: const Duration(milliseconds: 200),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest,
+    // Фон и рамка у Material, а не у DecoratedBox: ListTile рисует фон
+    // и брызги нажатия на ближайшем Material.
+    return Material(
+      color: colors.surfaceContainerLowest,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(
+        side: BorderSide(
           color: selected ? colors.primary : colors.outlineVariant,
           width: selected ? 2 : 1,
         ),
@@ -239,7 +243,13 @@ class _Line extends StatelessWidget {
         children: [
           Expanded(child: Text(label, style: text.bodyLarge)),
           const SizedBox(width: 12),
-          Text(value, style: style ?? text.bodyLarge),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: style ?? text.bodyLarge,
+            ),
+          ),
         ],
       ),
     );

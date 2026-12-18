@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../models/product.dart';
 import '../../providers/cart_provider.dart';
+import '../../services/api_service.dart';
 import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
 import '../../utils/format.dart';
@@ -51,7 +52,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e.toString();
+        _error = e is ApiException ? e.message : 'Не удалось загрузить товар.';
         _state = LoadState.error;
       });
     }

@@ -41,13 +41,10 @@ class OrderProvider extends ChangeNotifier {
     }
     final now = _clock();
     final subtotal = items.fold<double>(0, (sum, i) => sum + i.total);
-    final delivery =
-        method == DeliveryMethod.pickup || subtotal >= kFreeDeliveryFrom
-        ? 0.0
-        : kDeliveryFee;
+    final delivery = Order.deliveryFeeFor(subtotal, method);
     final order = Order(
-      // Номер из времени: короткий, уникальный для одного телефона.
-      id: 'NX-${(now.millisecondsSinceEpoch % 1000000).toString().padLeft(6, '0')}',
+      // Номер из времени: 8 последних цифр миллисекунд, повтор — раз в ~3 года.
+      id: 'NX-${now.millisecondsSinceEpoch.toString().substring(5)}',
       createdAt: now,
       items: List.of(items),
       subtotal: subtotal,

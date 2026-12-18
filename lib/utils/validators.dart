@@ -11,9 +11,11 @@ abstract final class Validators {
   static String? phone(String? value) {
     final digits = (value ?? '').replaceAll(RegExp(r'\D'), '');
     if (digits.isEmpty) return 'Введите телефон';
+    // 11 цифр: код страны 7 или 8, затем мобильный код на 7 (7XX).
     final ok =
         digits.length == 11 &&
-        (digits.startsWith('7') || digits.startsWith('8'));
+        (digits.startsWith('7') || digits.startsWith('8')) &&
+        digits[1] == '7';
     return ok ? null : 'Формат: +7 707 123 45 67';
   }
 

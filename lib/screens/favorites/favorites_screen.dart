@@ -39,16 +39,18 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       context.push('/product/${product.id}');
       return;
     }
-    context.read<CartProvider>().add(product);
+    final added = context.read<CartProvider>().add(product);
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: const Text('Добавлено в корзину'),
-          action: SnackBarAction(
-            label: 'Корзина',
-            onPressed: () => context.go('/cart'),
-          ),
+          content: Text(added ? 'Добавлено в корзину' : 'Больше нет в наличии'),
+          action: added
+              ? SnackBarAction(
+                  label: 'Корзина',
+                  onPressed: () => context.go('/cart'),
+                )
+              : null,
         ),
       );
   }
