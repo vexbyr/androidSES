@@ -23,6 +23,14 @@ const String kFontBody = 'Manrope';
 const String kPrefsTheme = 'theme_mode';
 const String kPrefsCart = 'cart_items';
 const String kPrefsFavorites = 'favorite_ids';
+const String kPrefsOrders = 'orders';
+
+/// Доставка: бесплатно от 20 000 ₸, иначе фиксированная цена.
+const double kFreeDeliveryFrom = 20000;
+const double kDeliveryFee = 1500;
+
+/// Адрес самовывоза в кампусе.
+const String kPickupAddress = 'Самовывоз в кампусе, Джандосова 55';
 
 /// Web API Key проекта Firebase (нужен для входа через Firebase Auth REST).
 const String kFirebaseWebApiKey = 'AIzaSyAdvcjJwzcDjlmh8vQs3Pzi6jBlpGSNnt0';

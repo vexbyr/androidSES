@@ -92,4 +92,37 @@ void main() {
     final cart = CartProvider(storage: StorageService(prefs));
     expect(cart.isEmpty, isTrue);
   });
+
+  test('скидка, доставка и остаток до бесплатной доставки', () {
+    final cart = CartProvider();
+    cart.add(
+      Product.fromJson({
+        'id': 'z',
+        'title': 'z',
+        'price': 9000,
+        'oldPrice': 10000,
+        'stock': 5,
+      }),
+    );
+    expect(cart.savings, 1000);
+    expect(cart.deliveryFee, 1500);
+    expect(cart.leftForFreeDelivery, 11000);
+
+    cart.increment('z|');
+    cart.increment('z|');
+    expect(cart.totalPrice, 27000);
+    expect(cart.deliveryFee, 0);
+    expect(cart.leftForFreeDelivery, 0);
+  });
+
+  test('restore возвращает удалённую позицию на место', () {
+    final cart = CartProvider();
+    cart.add(_product('a'));
+    cart.add(_product('b'));
+    final removed = cart.items.first;
+    cart.remove(removed.key);
+    cart.restore(0, removed);
+    expect(cart.items.first.key, removed.key);
+    expect(cart.items, hasLength(2));
+  });
 }
