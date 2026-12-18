@@ -112,8 +112,16 @@ class _HomeScreenState extends State<HomeScreen> {
         onRetry: () => context.read<ProductProvider>().loadProducts(),
       ),
       LoadState.success => RefreshIndicator(
-        onRefresh: () =>
-            context.read<ProductProvider>().loadProducts(silent: true),
+        onRefresh: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          final products = context.read<ProductProvider>();
+          await products.loadProducts(silent: true);
+          // Старый список остаётся на экране, но об ошибке сообщаем явно.
+          if (products.error.isNotEmpty) {
+            messenger.hideCurrentSnackBar();
+            messenger.showSnackBar(SnackBar(content: Text(products.error)));
+          }
+        },
         child: CustomScrollView(
           controller: _scrollController,
           // Без этого на коротком списке нельзя потянуть для обновления.
