@@ -58,8 +58,20 @@ final GoRouter appRouter = GoRouter(
   navigatorKey: _rootKey,
   initialLocation: '/',
   routes: [
-    StatefulShellRoute.indexedStack(
+    StatefulShellRoute(
       builder: (context, state, shell) => MainShell(shell: shell),
+      // Неактивные вкладки остаются в дереве. Отключаем в них Hero, иначе
+      // один товар в Каталоге и в Избранном даст два Hero с одинаковым тегом.
+      navigatorContainerBuilder: (context, shell, children) => IndexedStack(
+        index: shell.currentIndex,
+        children: [
+          for (final (i, child) in children.indexed)
+            HeroMode(
+              enabled: i == shell.currentIndex,
+              child: TickerMode(enabled: i == shell.currentIndex, child: child),
+            ),
+        ],
+      ),
       branches: [
         StatefulShellBranch(
           routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
