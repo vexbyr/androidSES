@@ -1,13 +1,8 @@
 import 'package:flutter/material.dart';
 
-/// Базовый URL Firebase Realtime Database (вида https://PROJECT-default-rtdb.REGION.firebasedatabase.app).
-/// Пока пустой: тогда ApiService берёт ту же базу из JSON-файла в репозитории.
-/// Чтобы переключиться на Firebase, достаточно вписать URL сюда.
-const String kApiBaseUrl = '';
-
-/// Временный источник данных: тот же JSON, что импортируется в Firebase.
-const String kFallbackDbUrl =
-    'https://raw.githubusercontent.com/vexbyr/androidSES/main/backend/narxoz_store_db.json';
+/// Базовый URL Firebase Realtime Database.
+const String kApiBaseUrl =
+    'https://narxoz-store-default-rtdb.europe-west1.firebasedatabase.app';
 
 /// Таймаут сетевых запросов.
 const Duration kRequestTimeout = Duration(seconds: 10);
@@ -20,6 +15,5 @@ const String kPrefsTheme = 'theme_mode';
 const String kPrefsCart = 'cart_items';
 const String kPrefsFavorites = 'favorite_ids';
 
-/// Web API Key проекта Firebase (Project settings → General). Нужен только для входа.
-/// Пока пустой: экран входа сообщает, что вход не настроен.
-const String kFirebaseWebApiKey = '';
+/// Web API Key проекта Firebase (нужен для входа через Firebase Auth REST).
+const String kFirebaseWebApiKey = 'AIzaSyAdvcjJwzcDjlmh8vQs3Pzi6jBlpGSNnt0';

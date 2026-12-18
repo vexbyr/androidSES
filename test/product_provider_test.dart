@@ -38,15 +38,17 @@ const _db = {
 };
 
 ProductProvider _provider({bool fail = false}) {
-  final client = MockClient((_) async {
+  final client = MockClient((req) async {
     if (fail) throw http.ClientException('offline');
-    return http.Response.bytes(utf8.encode(jsonEncode(_db)), 200);
+    final body = req.url.path == '/categories.json'
+        ? _db['categories']
+        : _db['products'];
+    return http.Response.bytes(utf8.encode(jsonEncode(body)), 200);
   });
   return ProductProvider(
     ApiService(
       client: client,
-      baseUrl: '',
-      fallbackUrl: 'https://x.test/db.json',
+      baseUrl: 'https://x-default-rtdb.firebasedatabase.app',
     ),
   );
 }

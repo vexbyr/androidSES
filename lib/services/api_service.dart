@@ -15,63 +15,34 @@ class ApiException implements Exception {
   String toString() => message;
 }
 
-/// Единственное место, где приложение ходит в сеть.
-/// Если [kApiBaseUrl] пуст, данные берутся из JSON в репозитории
-/// (структура та же, что у Firebase: products и categories).
+/// Единственное место, где приложение ходит в сеть: Firebase Realtime Database REST API.
 class ApiService {
-  ApiService({http.Client? client, String? baseUrl, String? fallbackUrl})
+  ApiService({http.Client? client, String? baseUrl})
     : _client = client ?? http.Client(),
-      _baseUrl = baseUrl ?? kApiBaseUrl,
-      _fallbackUrl = fallbackUrl ?? kFallbackDbUrl;
+      _baseUrl = baseUrl ?? kApiBaseUrl;
 
   final http.Client _client;
   final String _baseUrl;
-  final String _fallbackUrl;
 
-  bool get _useFirebase => _baseUrl.isNotEmpty;
-
-  /// Все товары (или только одной категории).
+  /// Все товары или только одной категории (индекс .indexOn: category в правилах БД).
   Future<List<Product>> fetchProducts({String? category}) async {
-    final Object? data;
-    if (_useFirebase) {
-      final query = category == null
-          ? null
-          : {'orderBy': '"category"', 'equalTo': '"$category"'};
-      data = await _getJson(_firebaseUri('products', query));
-    } else {
-      final db = await _getJson(Uri.parse(_fallbackUrl));
-      data = _section(db, 'products');
-    }
-    final products = _parseProducts(data);
-    if (!_useFirebase && category != null) {
-      return products.where((p) => p.category == category).toList();
-    }
-    return products;
+    final query = category == null
+        ? null
+        : {'orderBy': '"category"', 'equalTo': '"$category"'};
+    final data = await _getJson(_uri('products', query));
+    return _parseProducts(data);
   }
 
-  /// Один товар или null, если такого id нет.
+  /// Один товар или null, если такого id нет (Firebase отвечает null).
   Future<Product?> fetchProduct(String id) async {
-    final Object? data;
-    if (_useFirebase) {
-      data = await _getJson(_firebaseUri('products/$id'));
-    } else {
-      final db = await _getJson(Uri.parse(_fallbackUrl));
-      final products = _section(db, 'products');
-      data = products is Map ? products[id] : null;
-    }
+    final data = await _getJson(_uri('products/$id'));
     if (data is! Map<String, dynamic>) return null;
     return Product.fromJson(data);
   }
 
   /// Категории в виде пар slug -> название.
   Future<Map<String, String>> fetchCategories() async {
-    final Object? data;
-    if (_useFirebase) {
-      data = await _getJson(_firebaseUri('categories'));
-    } else {
-      final db = await _getJson(Uri.parse(_fallbackUrl));
-      data = _section(db, 'categories');
-    }
+    final data = await _getJson(_uri('categories'));
     if (data is! Map) return {};
     final result = <String, String>{};
     for (final entry in data.values) {
@@ -83,12 +54,11 @@ class ApiService {
     return result;
   }
 
-  Uri _firebaseUri(String path, [Map<String, String>? query]) {
+  /// Quote-символы в orderBy/equalTo обязательны; Uri.https сам их кодирует.
+  Uri _uri(String path, [Map<String, String>? query]) {
     final base = Uri.parse(_baseUrl);
     return Uri.https(base.authority, '$path.json', query);
   }
-
-  Object? _section(Object? db, String name) => db is Map ? db[name] : null;
 
   /// Firebase отдаёт Map {id: товар}, а не список. null означает пустую базу.
   List<Product> _parseProducts(Object? data) {

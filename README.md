@@ -62,12 +62,24 @@ Firebase / JSON  →  ApiService  →  ProductProvider (LoadState)  →  экр�
 - Навигация: `go_router`, `StatefulShellRoute` для нижней навигации; `/product/:id` открывается поверх неё.
 - Весь сетевой доступ только в `ApiService`.
 
-## Источник данных
+## Бэкенд
 
-`kApiBaseUrl` в `lib/utils/constants.dart` — URL Firebase Realtime Database.
-Пока он пустой, `ApiService` читает тот же JSON из репозитория (`backend/narxoz_store_db.json`).
-Чтобы переключиться на Firebase, импортируйте `backend/narxoz_store_db.json`, загрузите
-`backend/database.rules.json` и впишите URL в `kApiBaseUrl`. Для входа добавьте Web API Key в `kFirebaseWebApiKey`.
+Приложение работает с облаком Google Firebase по REST, без SDK:
+
+- **Firebase Realtime Database REST API** — каталог. Базовый URL лежит в `kApiBaseUrl` (`lib/utils/constants.dart`).
+  - `GET /products.json` — все товары. Ответ — Map `{ "nx001": {...} }`, а не список; `null` означает пустую базу.
+  - `GET /products/{id}.json` — один товар; `null` показывается как «Товар не найден».
+  - `GET /products.json?orderBy="category"&equalTo="apparel"` — фильтр по категории на сервере
+    (в правилах задан `.indexOn: ["category"]`; запрос собирается через `Uri.https` с `queryParameters`).
+  - `GET /categories.json` — категории для чипов.
+- **Firebase Auth REST API** — вход по email и паролю:
+  `POST https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=<Web API Key>`.
+  `idToken` сохраняется в `flutter_secure_storage`, ключ лежит в `kFirebaseWebApiKey`.
+- Файлы `backend/`: `narxoz_store_db.json` — данные для импорта в Realtime Database,
+  `database.rules.json` — правила (чтение только `products` и `categories`, запись закрыта, индекс по `category`).
+
+Весь сетевой код находится в `ApiService` и `AuthService`. Таймаут запросов — 10 секунд,
+ошибки сети превращаются в понятные сообщения.
 
 ## Как запустить
 
