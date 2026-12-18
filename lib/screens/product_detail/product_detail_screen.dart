@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/product.dart';
+import '../../providers/cart_provider.dart';
 import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
 import '../../utils/format.dart';
+import '../../widgets/cart_badge.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/image_carousel.dart';
 import '../../widgets/loading_view.dart';
@@ -53,7 +56,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget build(BuildContext context) {
     final product = _product;
     return Scaffold(
-      appBar: AppBar(title: Text(product?.title ?? 'Товар')),
+      appBar: AppBar(
+        title: Text(product?.title ?? 'Товар'),
+        actions: [
+          IconButton(
+            tooltip: 'Корзина',
+            icon: const CartBadge(icon: Icon(Icons.shopping_cart_outlined)),
+            onPressed: () => context.go('/cart'),
+          ),
+        ],
+      ),
+      bottomNavigationBar: product == null || _state != LoadState.success
+          ? null
+          : _buildBottomBar(context, product),
       body: SafeArea(
         child: switch (_state) {
           LoadState.idle || LoadState.loading => const LoadingView(),
@@ -63,6 +78,46 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ? const Center(child: Text('Товар не найден'))
                 : _buildContent(context, product),
         },
+      ),
+    );
+  }
+
+  Widget _buildBottomBar(BuildContext context, Product product) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        child: SizedBox(
+          width: double.infinity,
+          child: FilledButton.icon(
+            onPressed: product.inStock ? () => _addToCart(product) : null,
+            icon: const Icon(Icons.add_shopping_cart),
+            label: Text(product.inStock ? 'В корзину' : 'Нет в наличии'),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _addToCart(Product product) {
+    final messenger = ScaffoldMessenger.of(context);
+    if (product.hasSizes && _selectedSize == null) {
+      messenger.showSnackBar(const SnackBar(content: Text('Выберите размер')));
+      return;
+    }
+    final added = context.read<CartProvider>().add(
+      product,
+      size: _selectedSize,
+    );
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(added ? 'Добавлено в корзину' : 'Больше нет в наличии'),
+        action: added
+            ? SnackBarAction(
+                label: 'Открыть',
+                onPressed: () => context.go('/cart'),
+              )
+            : null,
       ),
     );
   }

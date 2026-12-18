@@ -1,0 +1,72 @@
+import 'package:flutter/foundation.dart';
+
+import '../models/cart_item.dart';
+import '../models/product.dart';
+
+class CartProvider extends ChangeNotifier {
+  CartProvider();
+
+  final List<CartItem> _items = [];
+
+  List<CartItem> get items => List.unmodifiable(_items);
+  bool get isEmpty => _items.isEmpty;
+
+  /// Сумма количеств: именно она в бейдже корзины.
+  int get totalCount => _items.fold(0, (sum, i) => sum + i.quantity);
+  double get totalPrice => _items.fold(0, (sum, i) => sum + i.total);
+
+  /// Добавляет товар. Количество не превышает остаток на складе.
+  /// Возвращает false, если товара больше нет в наличии.
+  bool add(Product product, {String? size}) {
+    if (!product.inStock) return false;
+    final key = '${product.id}|${size ?? ''}';
+    final index = _items.indexWhere((i) => i.key == key);
+    if (index == -1) {
+      _items.add(CartItem(product: product, size: size));
+    } else if (_items[index].quantity < product.stock) {
+      _items[index] = _items[index].copyWith(
+        quantity: _items[index].quantity + 1,
+      );
+    } else {
+      return false;
+    }
+    _changed();
+    return true;
+  }
+
+  void increment(String key) {
+    final index = _items.indexWhere((i) => i.key == key);
+    if (index == -1) return;
+    final item = _items[index];
+    if (item.quantity >= item.product.stock) return;
+    _items[index] = item.copyWith(quantity: item.quantity + 1);
+    _changed();
+  }
+
+  /// Уменьшает количество; при нуле позиция удаляется.
+  void decrement(String key) {
+    final index = _items.indexWhere((i) => i.key == key);
+    if (index == -1) return;
+    final item = _items[index];
+    if (item.quantity <= 1) {
+      _items.removeAt(index);
+    } else {
+      _items[index] = item.copyWith(quantity: item.quantity - 1);
+    }
+    _changed();
+  }
+
+  void remove(String key) {
+    _items.removeWhere((i) => i.key == key);
+    _changed();
+  }
+
+  void clear() {
+    _items.clear();
+    _changed();
+  }
+
+  void _changed() {
+    notifyListeners();
+  }
+}

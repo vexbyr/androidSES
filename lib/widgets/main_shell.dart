@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'cart_badge.dart';
+
 /// Каркас с нижней навигацией. Состояние каждой вкладки сохраняется (indexedStack).
 class MainShell extends StatelessWidget {
   const MainShell({super.key, required this.shell});
@@ -28,8 +30,8 @@ class MainShell extends StatelessWidget {
             label: 'Избранное',
           ),
           NavigationDestination(
-            icon: Icon(Icons.shopping_cart_outlined),
-            selectedIcon: Icon(Icons.shopping_cart),
+            icon: CartBadge(icon: Icon(Icons.shopping_cart_outlined)),
+            selectedIcon: CartBadge(icon: Icon(Icons.shopping_cart)),
             label: 'Корзина',
           ),
           NavigationDestination(
