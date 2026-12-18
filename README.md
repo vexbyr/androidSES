@@ -77,6 +77,9 @@ Firebase / JSON  →  ApiService  →  ProductProvider (LoadState)  →  экр�
   `idToken` сохраняется в `flutter_secure_storage`, ключ лежит в `kFirebaseWebApiKey`.
 - Файлы `backend/`: `narxoz_store_db.json` — данные для импорта в Realtime Database,
   `database.rules.json` — правила (чтение только `products` и `categories`, запись закрыта, индекс по `category`).
+- Фото товаров грузятся через `cached_network_image`: кэш на диске, плейсхолдер на время загрузки, значок при ошибке.
+
+Фото: Unsplash (Unsplash License).
 
 Весь сетевой код находится в `ApiService` и `AuthService`. Таймаут запросов — 10 секунд,
 ошибки сети превращаются в понятные сообщения.
