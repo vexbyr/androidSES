@@ -50,10 +50,18 @@ class StorageService {
   }
 
   // --- избранное ---
-  List<String> loadFavoriteIds() =>
-      _prefs?.getStringList(kPrefsFavorites) ?? [];
+  List<String> loadFavoriteIds() {
+    try {
+      final raw = _prefs?.getString(kPrefsFavorites);
+      if (raw == null) return [];
+      return List<String>.from(jsonDecode(raw) as List<dynamic>);
+    } catch (_) {
+      // Битый JSON или старый формат (StringList): начинаем с пустого списка.
+      return [];
+    }
+  }
 
   Future<void> saveFavoriteIds(List<String> ids) async {
-    await _prefs?.setStringList(kPrefsFavorites, ids);
+    await _prefs?.setString(kPrefsFavorites, jsonEncode(ids));
   }
 }
