@@ -50,8 +50,11 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/product/:id',
       parentNavigatorKey: _rootKey,
-      builder: (context, state) =>
-          ProductDetailScreen(productId: state.pathParameters['id'] ?? ''),
+      builder: (context, state) {
+        final id = state.pathParameters['id'] ?? '';
+        // Ключ по id: при новой ссылке на другой товар State создаётся заново.
+        return ProductDetailScreen(key: ValueKey(id), productId: id);
+      },
     ),
     GoRoute(
       path: '/login',
