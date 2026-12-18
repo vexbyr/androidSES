@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
+import '../../utils/debouncer.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/favorite_button.dart';
 import '../../widgets/loading_view.dart';
@@ -18,6 +19,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final ScrollController _scrollController = ScrollController();
+  final TextEditingController _searchController = TextEditingController();
+  final Debouncer _debouncer = Debouncer();
 
   @override
   void initState() {
@@ -32,8 +35,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _debouncer.dispose();
+    _searchController.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  void _onSearchChanged(String text) {
+    // Фильтруем через 400 мс после последней набранной буквы.
+    _debouncer.run(() => context.read<ProductProvider>().setQuery(text));
+  }
+
+  void _clearSearch() {
+    _debouncer.dispose();
+    _searchController.clear();
+    context.read<ProductProvider>().setQuery('');
   }
 
   void _onScroll() {
@@ -49,58 +65,143 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Narxoz Store')),
       body: SafeArea(
-        child: switch (provider.state) {
-          LoadState.idle || LoadState.loading => const LoadingView(),
-          LoadState.error => ErrorView(
-            message: provider.error,
-            onRetry: () => context.read<ProductProvider>().loadProducts(),
+        child: Column(
+          children: [
+            _buildSearchField(),
+            if (provider.state == LoadState.success) const _CategoryChips(),
+            Expanded(child: _buildContent(provider)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSearchField() {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+      child: ValueListenableBuilder<TextEditingValue>(
+        valueListenable: _searchController,
+        builder: (context, value, _) => TextField(
+          controller: _searchController,
+          onChanged: _onSearchChanged,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            hintText: 'Поиск товаров',
+            prefixIcon: const Icon(Icons.search),
+            suffixIcon: value.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Очистить',
+                    icon: const Icon(Icons.close),
+                    onPressed: _clearSearch,
+                  ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(28)),
+            isDense: true,
           ),
-          LoadState.success => RefreshIndicator(
-            onRefresh: () =>
-                context.read<ProductProvider>().loadProducts(silent: true),
-            child: CustomScrollView(
-              controller: _scrollController,
-              // Без этого на коротком списке нельзя потянуть для обновления.
-              physics: const AlwaysScrollableScrollPhysics(),
-              slivers: [
-                if (provider.products.isEmpty)
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(child: Text('Товаров пока нет')),
-                  )
-                else
-                  SliverPadding(
-                    padding: const EdgeInsets.all(12),
-                    sliver: SliverGrid.builder(
-                      gridDelegate:
-                          const SliverGridDelegateWithMaxCrossAxisExtent(
-                            maxCrossAxisExtent: 220,
-                            mainAxisSpacing: 12,
-                            crossAxisSpacing: 12,
-                            childAspectRatio: 0.68,
-                          ),
-                      itemCount: provider.visibleProducts.length,
-                      itemBuilder: (context, i) {
-                        final product = provider.visibleProducts[i];
-                        return ProductCard(
-                          product: product,
-                          topRight: FavoriteButton(productId: product.id),
-                          onTap: () => context.push('/product/${product.id}'),
-                        );
-                      },
-                    ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent(ProductProvider provider) {
+    return switch (provider.state) {
+      LoadState.idle || LoadState.loading => const LoadingView(),
+      LoadState.error => ErrorView(
+        message: provider.error,
+        onRetry: () => context.read<ProductProvider>().loadProducts(),
+      ),
+      LoadState.success => RefreshIndicator(
+        onRefresh: () =>
+            context.read<ProductProvider>().loadProducts(silent: true),
+        child: CustomScrollView(
+          controller: _scrollController,
+          // Без этого на коротком списке нельзя потянуть для обновления.
+          physics: const AlwaysScrollableScrollPhysics(),
+          slivers: [
+            if (provider.filteredProducts.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: Text(
+                    provider.products.isEmpty
+                        ? 'Товаров пока нет'
+                        : 'Ничего не найдено',
                   ),
-                if (provider.hasMore)
-                  const SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Center(child: CircularProgressIndicator()),
-                    ),
+                ),
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsets.all(12),
+                sliver: SliverGrid.builder(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 220,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 0.68,
                   ),
-              ],
+                  itemCount: provider.visibleProducts.length,
+                  itemBuilder: (context, i) {
+                    final product = provider.visibleProducts[i];
+                    return ProductCard(
+                      product: product,
+                      topRight: FavoriteButton(productId: product.id),
+                      onTap: () => context.push('/product/${product.id}'),
+                    );
+                  },
+                ),
+              ),
+            if (provider.hasMore)
+              const SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Center(child: CircularProgressIndicator()),
+                ),
+              ),
+          ],
+        ),
+      ),
+    };
+  }
+}
+
+/// Горизонтальный ряд чипов: «Все» + категории из базы.
+class _CategoryChips extends StatelessWidget {
+  const _CategoryChips();
+
+  @override
+  Widget build(BuildContext context) {
+    final categories = context.select<ProductProvider, Map<String, String>>(
+      (p) => p.categories,
+    );
+    final selected = context.select<ProductProvider, String?>(
+      (p) => p.selectedCategory,
+    );
+    return SizedBox(
+      height: 48,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: ChoiceChip(
+              label: const Text('Все'),
+              selected: selected == null,
+              onSelected: (_) =>
+                  context.read<ProductProvider>().selectCategory(null),
             ),
           ),
-        },
+          for (final entry in categories.entries)
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: ChoiceChip(
+                label: Text(entry.value),
+                selected: selected == entry.key,
+                onSelected: (_) =>
+                    context.read<ProductProvider>().selectCategory(entry.key),
+              ),
+            ),
+        ],
       ),
     );
   }
