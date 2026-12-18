@@ -25,6 +25,10 @@ class CartProvider extends ChangeNotifier {
   int get totalCount => _items.fold(0, (sum, i) => sum + i.quantity);
   double get totalPrice => _items.fold(0, (sum, i) => sum + i.total);
 
+  /// Есть позиции, которых на складе меньше, чем в корзине (например,
+  /// товар закончился после обновления каталога) — такой заказ не оформляем.
+  bool get hasUnavailable => _items.any((i) => i.quantity > i.product.stock);
+
   /// Сколько покупатель экономит на скидках (по старым ценам).
   double get savings => _items.fold(0, (sum, i) {
     final old = i.product.oldPrice ?? i.product.price;

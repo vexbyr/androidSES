@@ -118,4 +118,24 @@ void main() {
     final orders = storage.loadOrders();
     expect(orders.map((o) => o.id), contains(good.id));
   });
+
+  test('номера заказов разные даже с разницей в сутки', () {
+    var t = DateTime(2026, 12, 18);
+    final orders = OrderProvider(clock: () => t);
+    final items = [CartItem(product: _product('a', 1000))];
+    final a = orders.place(
+      items: items,
+      name: 'Ия',
+      phone: '87071234567',
+      method: DeliveryMethod.pickup,
+    );
+    t = t.add(const Duration(milliseconds: 100000000)); // ~27,8 ч
+    final b = orders.place(
+      items: items,
+      name: 'Ия',
+      phone: '87071234567',
+      method: DeliveryMethod.pickup,
+    );
+    expect(a.id, isNot(b.id));
+  });
 }

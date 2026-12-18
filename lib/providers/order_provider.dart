@@ -43,8 +43,9 @@ class OrderProvider extends ChangeNotifier {
     final subtotal = items.fold<double>(0, (sum, i) => sum + i.total);
     final delivery = Order.deliveryFeeFor(subtotal, method);
     final order = Order(
-      // Номер из времени: 8 последних цифр миллисекунд, повтор — раз в ~3 года.
-      id: 'NX-${now.millisecondsSinceEpoch.toString().substring(5)}',
+      // Номер — время в миллисекундах в 36-ричной записи (0-9, A-Z):
+      // 8 символов, время только растёт, поэтому номера не повторяются.
+      id: 'NX-${now.millisecondsSinceEpoch.toRadixString(36).toUpperCase()}',
       createdAt: now,
       items: List.of(items),
       subtotal: subtotal,

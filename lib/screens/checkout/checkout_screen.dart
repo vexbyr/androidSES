@@ -71,6 +71,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final theme = Theme.of(context);
     final subtotal = context.select<CartProvider, double>((c) => c.totalPrice);
     final count = context.select<CartProvider, int>((c) => c.totalCount);
+    final unavailable = context.select<CartProvider, bool>(
+      (c) => c.hasUnavailable,
+    );
     final delivery = Order.deliveryFeeFor(subtotal, _method);
     return Scaffold(
       appBar: AppBar(title: const Text('Оформление')),
@@ -78,9 +81,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
           child: FilledButton(
-            onPressed: count == 0 ? null : _submit,
+            onPressed: count == 0 || unavailable ? null : _submit,
             child: Text(
-              'Подтвердить · ${formatPrice(subtotal + delivery)}',
+              unavailable
+                  ? 'Часть товаров закончилась'
+                  : 'Подтвердить · ${formatPrice(subtotal + delivery)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),

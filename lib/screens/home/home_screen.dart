@@ -354,7 +354,8 @@ class _HitsList extends StatelessWidget {
           final product = products[i];
           return SizedBox(
             width: _width,
-            // Свой Hero-tag у хитов, чтобы не совпадал с карточкой в сетке.
+            // Тот же товар есть в общей сетке: выключаем Hero у хитов,
+            // иначе будет два Hero с одинаковым тегом.
             child: HeroMode(
               enabled: false,
               child: ProductCard(

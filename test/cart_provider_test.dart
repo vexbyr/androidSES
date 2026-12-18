@@ -151,4 +151,16 @@ void main() {
     expect(cart.items.single.quantity, 1); // не больше нового остатка
     expect(cart.totalPrice, 90);
   });
+
+  test('hasUnavailable, если товар закончился после синхронизации', () {
+    final cart = CartProvider();
+    cart.add(
+      Product.fromJson({'id': 'x', 'title': 'x', 'price': 1, 'stock': 3}),
+    );
+    expect(cart.hasUnavailable, isFalse);
+    cart.syncWith([
+      Product.fromJson({'id': 'x', 'title': 'x', 'price': 1, 'stock': 0}),
+    ]);
+    expect(cart.hasUnavailable, isTrue);
+  });
 }
