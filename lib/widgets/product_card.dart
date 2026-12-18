@@ -66,15 +66,25 @@ class ProductCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Фиксированная высота под две строки: фото во всех карточках одинаковое.
-                  SizedBox(
-                    height: MediaQuery.textScalerOf(context).scale(40),
-                    child: Text(
-                      product.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleSmall,
-                    ),
+                  // Невидимый текст на две строки резервирует высоту при любом
+                  // масштабе шрифта: фото во всех карточках одинакового размера.
+                  Stack(
+                    children: [
+                      Opacity(
+                        opacity: 0,
+                        child: Text(
+                          'A\nA',
+                          maxLines: 2,
+                          style: theme.textTheme.titleSmall,
+                        ),
+                      ),
+                      Text(
+                        product.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 4),
                   Wrap(

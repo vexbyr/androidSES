@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
 import '../../utils/debouncer.dart';
+import '../../utils/format.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/favorite_button.dart';
 import '../../widgets/loading_view.dart';
@@ -133,11 +134,11 @@ class _HomeScreenState extends State<HomeScreen> {
               SliverPadding(
                 padding: const EdgeInsets.all(12),
                 sliver: SliverGrid.builder(
-                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 220,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
-                    childAspectRatio: 0.68,
+                    childAspectRatio: cardAspectRatio(context),
                   ),
                   itemCount: provider.visibleProducts.length,
                   itemBuilder: (context, i) {

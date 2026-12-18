@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../providers/favorites_provider.dart';
 import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
+import '../../utils/format.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/favorite_button.dart';
 import '../../widgets/loading_view.dart';
@@ -50,13 +51,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                 ? const _EmptyFavorites()
                 : GridView.builder(
                     padding: const EdgeInsets.all(12),
-                    gridDelegate:
-                        const SliverGridDelegateWithMaxCrossAxisExtent(
-                          maxCrossAxisExtent: 220,
-                          mainAxisSpacing: 12,
-                          crossAxisSpacing: 12,
-                          childAspectRatio: 0.68,
-                        ),
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 220,
+                      mainAxisSpacing: 12,
+                      crossAxisSpacing: 12,
+                      childAspectRatio: cardAspectRatio(context),
+                    ),
                     itemCount: favorites.length,
                     itemBuilder: (context, i) => ProductCard(
                       product: favorites[i],

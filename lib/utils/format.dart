@@ -1,3 +1,5 @@
+import 'package:flutter/widgets.dart';
+
 /// 18990 -> "18 990 ₸"
 String formatPrice(num value) {
   final digits = value.round().toString();
@@ -10,4 +12,11 @@ String formatPrice(num value) {
     }
   }
   return '${buffer.toString()}\u00A0₸';
+}
+
+/// Пропорции карточки: при крупном системном шрифте карточка становится выше,
+/// чтобы название и цена не обрезались.
+double cardAspectRatio(BuildContext context) {
+  final scale = MediaQuery.textScalerOf(context).scale(1);
+  return 0.68 / (1 + (scale - 1) * 0.6);
 }
