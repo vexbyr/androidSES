@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../providers/load_state.dart';
@@ -78,8 +79,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             childAspectRatio: 0.68,
                           ),
                       itemCount: provider.visibleProducts.length,
-                      itemBuilder: (context, i) =>
-                          ProductCard(product: provider.visibleProducts[i]),
+                      itemBuilder: (context, i) {
+                        final product = provider.visibleProducts[i];
+                        return ProductCard(
+                          product: product,
+                          onTap: () => context.push('/product/${product.id}'),
+                        );
+                      },
                     ),
                   ),
                 if (provider.hasMore)

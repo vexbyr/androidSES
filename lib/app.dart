@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'screens/home/home_screen.dart';
+import 'router/app_router.dart';
 import 'utils/constants.dart';
 
 class NarxozStoreApp extends StatelessWidget {
@@ -8,10 +8,10 @@ class NarxozStoreApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Narxoz Store',
       theme: ThemeData(colorSchemeSeed: kBrandColor, useMaterial3: true),
-      home: const HomeScreen(),
+      routerConfig: appRouter,
     );
   }
 }

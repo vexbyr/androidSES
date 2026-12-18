@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../screens/cart/cart_screen.dart';
+import '../screens/favorites/favorites_screen.dart';
+import '../screens/home/home_screen.dart';
+import '../screens/product_detail/product_detail_screen.dart';
+import '../screens/settings/settings_screen.dart';
+import '../widgets/main_shell.dart';
+
+final GlobalKey<NavigatorState> _rootKey = GlobalKey<NavigatorState>();
+
+/// Маршруты приложения. Путь /product/:id совпадает с deep link
+/// narxoz://store/product/:id (host "store" go_router отбрасывает).
+final GoRouter appRouter = GoRouter(
+  navigatorKey: _rootKey,
+  initialLocation: '/',
+  routes: [
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => MainShell(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/favorites',
+              builder: (_, _) => const FavoritesScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/cart', builder: (_, _) => const CartScreen()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/settings',
+              builder: (_, _) => const SettingsScreen(),
+            ),
+          ],
+        ),
+      ],
+    ),
+    // Поверх нижней навигации: экран товара открывается на весь экран.
+    GoRoute(
+      path: '/product/:id',
+      parentNavigatorKey: _rootKey,
+      builder: (context, state) =>
+          ProductDetailScreen(productId: state.pathParameters['id'] ?? ''),
+    ),
+  ],
+  errorBuilder: (context, state) => Scaffold(
+    appBar: AppBar(),
+    body: const Center(child: Text('Страница не найдена')),
+  ),
+);
