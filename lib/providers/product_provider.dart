@@ -105,6 +105,14 @@ class ProductProvider extends ChangeNotifier {
     }
   }
 
+  /// Товар из уже загруженного списка или null (без сетевого запроса).
+  Product? cachedProduct(String id) {
+    for (final p in _products) {
+      if (p.id == id) return p;
+    }
+    return null;
+  }
+
   /// Товар по id: сначала ищем в загруженном списке, иначе спрашиваем сервер.
   Future<Product?> findProduct(String id) async {
     for (final p in _products) {

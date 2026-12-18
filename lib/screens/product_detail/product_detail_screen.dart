@@ -55,41 +55,55 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final product = _product;
-    return Scaffold(
-      appBar: AppBar(
-        // При открытии по deep link стека нет: «назад» ведёт на главную.
-        leading: IconButton(
-          tooltip: 'Назад',
-          icon: const BackButtonIcon(),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/'),
-        ),
-        title: Text(
-          product?.title ?? 'Товар',
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-        ),
-        actions: [
-          if (product != null) FavoriteButton(productId: product.id),
-          IconButton(
-            tooltip: 'Корзина',
-            icon: const CartBadge(icon: Icon(Icons.shopping_cart_outlined)),
-            onPressed: () => context.go('/cart'),
+    // Товар из уже загруженного каталога показываем с первого кадра:
+    // так у Hero-анимации есть целевая картинка и нет мигания спиннера.
+    final cached = context.select<ProductProvider, Product?>(
+      (p) => p.cachedProduct(widget.productId),
+    );
+    final product = _product ?? cached;
+    // Системный жест «назад» при открытии по deep link ведёт на главную,
+    // а не закрывает приложение.
+    return PopScope(
+      canPop: context.canPop(),
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) context.go('/');
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          // При открытии по deep link стека нет: «назад» ведёт на главную.
+          leading: IconButton(
+            tooltip: 'Назад',
+            icon: const BackButtonIcon(),
+            onPressed: () => context.canPop() ? context.pop() : context.go('/'),
           ),
-        ],
-      ),
-      bottomNavigationBar: product == null || _state != LoadState.success
-          ? null
-          : _buildBottomBar(context, product),
-      body: SafeArea(
-        child: switch (_state) {
-          LoadState.idle || LoadState.loading => const LoadingView(),
-          LoadState.error => ErrorView(message: _error, onRetry: _load),
-          LoadState.success =>
-            product == null
-                ? const Center(child: Text('Товар не найден'))
-                : _buildContent(context, product),
-        },
+          title: Text(
+            product?.title ?? 'Товар',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+          actions: [
+            if (product != null) FavoriteButton(productId: product.id),
+            IconButton(
+              tooltip: 'Корзина',
+              icon: const CartBadge(icon: Icon(Icons.shopping_cart_outlined)),
+              onPressed: () => context.go('/cart'),
+            ),
+          ],
+        ),
+        bottomNavigationBar: product == null
+            ? null
+            : _buildBottomBar(context, product),
+        body: SafeArea(
+          child: product != null
+              ? _buildContent(context, product)
+              : switch (_state) {
+                  LoadState.idle || LoadState.loading => const LoadingView(),
+                  LoadState.error => ErrorView(message: _error, onRetry: _load),
+                  LoadState.success => const Center(
+                    child: Text('Товар не найден'),
+                  ),
+                },
+        ),
       ),
     );
   }
