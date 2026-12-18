@@ -68,7 +68,8 @@ void main() {
     final p = _provider(fail: true);
     await p.loadProducts();
     expect(p.state, LoadState.error);
-    expect(p.error, contains('интернет'));
+    expect(p.error, 'Нет соединения с интернетом.');
+    expect(p.isOffline, isTrue);
   });
 
   test('поиск без учёта регистра по title и description', () async {

@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
 
-/// Экран ошибки: иконка в круге, заголовок, текст ошибки и «Повторить».
+/// Экран ошибки: иконка в круге, заголовок, пояснение и «Повторить».
 class ErrorView extends StatelessWidget {
-  const ErrorView({super.key, required this.message, required this.onRetry});
+  const ErrorView({
+    super.key,
+    required this.message,
+    required this.onRetry,
+    this.offline = false,
+  });
 
   final String message;
   final VoidCallback onRetry;
 
+  /// Нет сети: иконка Wi-Fi и заголовок «Нет соединения с интернетом».
+  final bool offline;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Нет сети — иконка Wi-Fi, другая ошибка — облако.
-    final offline = message.toLowerCase().contains('интернет');
     return Center(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(32),
@@ -34,13 +40,15 @@ class ErrorView extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Text(
-              offline ? 'Нет сети' : 'Что-то пошло не так',
+              offline ? 'Нет соединения с интернетом' : 'Что-то пошло не так',
               textAlign: TextAlign.center,
               style: theme.textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
             Text(
-              message,
+              offline
+                  ? 'Проверьте Wi-Fi или мобильные данные и нажмите «Повторить».'
+                  : message,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,

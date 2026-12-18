@@ -85,9 +85,12 @@ void main() {
     expect(await api.fetchCategories(), {'apparel': 'Одежда'});
   });
 
-  test('ошибка сервера -> ApiException', () async {
+  test('ошибка сервера -> ApiException, но не «нет сети»', () async {
     final api = _api((_) async => http.Response('boom', 500));
-    expect(api.fetchProducts(), throwsA(isA<ApiException>()));
+    await expectLater(
+      api.fetchProducts(),
+      throwsA(predicate((e) => e is ApiException && !e.offline)),
+    );
   });
 
   test('сетевая ошибка -> понятное сообщение', () async {
@@ -95,7 +98,12 @@ void main() {
     await expectLater(
       api.fetchProducts(),
       throwsA(
-        predicate((e) => e is ApiException && e.message.contains('интернет')),
+        predicate(
+          (e) =>
+              e is ApiException &&
+              e.offline &&
+              e.message == 'Нет соединения с интернетом.',
+        ),
       ),
     );
   });

@@ -8,8 +8,17 @@ import '../utils/constants.dart';
 
 /// Ошибка сети или сервера с текстом, который можно показать пользователю.
 class ApiException implements Exception {
-  const ApiException(this.message);
+  const ApiException(this.message, {this.offline = false});
   final String message;
+
+  /// true — запрос не дошёл до сервера (нет сети). Экран ошибки
+  /// показывает иконку Wi-Fi не по тексту, а по этому флагу.
+  final bool offline;
+
+  static const noInternet = ApiException(
+    'Нет соединения с интернетом.',
+    offline: true,
+  );
 
   @override
   String toString() => message;
@@ -92,7 +101,7 @@ class ApiService {
       throw const ApiException('Не удалось разобрать ответ сервера.');
     } catch (_) {
       // SocketException, ClientException и т.п.
-      throw const ApiException('Нет соединения с интернетом.');
+      throw ApiException.noInternet;
     }
   }
 }

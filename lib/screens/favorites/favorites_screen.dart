@@ -72,6 +72,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
             LoadState.idle || LoadState.loading => const LoadingView(),
             LoadState.error => ErrorView(
               message: products.error,
+              offline: products.isOffline,
               onRetry: () => context.read<ProductProvider>().loadProducts(),
             ),
             LoadState.success =>

@@ -31,6 +31,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   LoadState _state = LoadState.loading;
   Product? _product;
   String _error = '';
+  bool _offline = false;
   String? _selectedSize;
 
   @override
@@ -53,6 +54,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       if (!mounted) return;
       setState(() {
         _error = e is ApiException ? e.message : 'Не удалось загрузить товар.';
+        _offline = e is ApiException && e.offline;
         _state = LoadState.error;
       });
     }
@@ -111,7 +113,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               ? _buildContent(context, product)
               : switch (_state) {
                   LoadState.idle || LoadState.loading => const LoadingView(),
-                  LoadState.error => ErrorView(message: _error, onRetry: _load),
+                  LoadState.error => ErrorView(
+                    message: _error,
+                    offline: _offline,
+                    onRetry: _load,
+                  ),
                   LoadState.success => const Center(
                     child: Text('Товар не найден'),
                   ),

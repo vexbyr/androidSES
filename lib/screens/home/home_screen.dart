@@ -136,6 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     hasScrollBody: false,
                     child: ErrorView(
                       message: provider.error,
+                      offline: provider.isOffline,
                       onRetry: () =>
                           context.read<ProductProvider>().loadProducts(),
                     ),
