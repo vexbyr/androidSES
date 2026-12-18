@@ -196,6 +196,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
                 Chip(
                   label: Text('-${product.discountPercent}%'),
+                  // Тёмный текст читается на жёлтом фоне в обеих темах.
+                  labelStyle: const TextStyle(
+                    color: Colors.black87,
+                    fontWeight: FontWeight.bold,
+                  ),
                   backgroundColor: Colors.amber.shade700,
                   visualDensity: VisualDensity.compact,
                 ),
