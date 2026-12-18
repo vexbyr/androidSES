@@ -16,8 +16,11 @@ class MainShell extends StatelessWidget {
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         // Повторное нажатие на активную вкладку возвращает на её корень.
-        onDestinationSelected: (i) =>
-            shell.goBranch(i, initialLocation: i == shell.currentIndex),
+        onDestinationSelected: (i) {
+          // Подсказка «Добавлено в корзину» не должна закрывать «Итого».
+          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+          shell.goBranch(i, initialLocation: i == shell.currentIndex);
+        },
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.storefront_outlined),
