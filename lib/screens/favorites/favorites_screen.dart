@@ -45,6 +45,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
       ..showSnackBar(
         SnackBar(
           content: Text(added ? 'Добавлено в корзину' : 'Больше нет в наличии'),
+          // С кнопкой SnackBar по умолчанию не исчезает сам — закрываем через 4 с.
+          persist: false,
           action: added
               ? SnackBarAction(
                   label: 'Корзина',

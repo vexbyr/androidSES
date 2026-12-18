@@ -27,6 +27,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   // По умолчанию курьер: итог совпадает с корзиной, самовывоз его уменьшает.
   DeliveryMethod _method = DeliveryMethod.courier;
 
+  /// После первой попытки отправки ошибки обновляются прямо во время ввода.
+  bool _submitted = false;
+
   @override
   void initState() {
     super.initState();
@@ -48,6 +51,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void _submit() {
+    if (!_submitted) setState(() => _submitted = true);
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final cart = context.read<CartProvider>();
     final order = context.read<OrderProvider>().place(
@@ -85,6 +89,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ),
       body: Form(
         key: _formKey,
+        autovalidateMode: _submitted
+            ? AutovalidateMode.onUserInteraction
+            : AutovalidateMode.disabled,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           child: Column(
@@ -241,9 +248,10 @@ class _Line extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
         children: [
-          Expanded(child: Text(label, style: text.bodyLarge)),
+          Expanded(flex: 3, child: Text(label, style: text.bodyLarge)),
           const SizedBox(width: 12),
-          Flexible(
+          Expanded(
+            flex: 2,
             child: Text(
               value,
               textAlign: TextAlign.end,

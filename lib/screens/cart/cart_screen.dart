@@ -23,6 +23,8 @@ class CartScreen extends StatelessWidget {
     messenger.showSnackBar(
       SnackBar(
         content: Text('«${item.product.title}» удалён'),
+        // С кнопкой SnackBar по умолчанию не исчезает сам — закрываем через 4 с.
+        persist: false,
         action: SnackBarAction(
           label: 'Отменить',
           onPressed: () => cart.restore(index, item),
@@ -305,10 +307,12 @@ class _Row extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
+            flex: 3,
             child: Text(label, style: bold ? text.titleMedium : text.bodyLarge),
           ),
           const SizedBox(width: 12),
-          Flexible(
+          Expanded(
+            flex: 2,
             child: Text(
               value,
               textAlign: TextAlign.end,
@@ -348,7 +352,8 @@ class _CheckoutBar extends StatelessWidget {
             onPressed: () => context.push('/checkout'),
             child: Text(
               'Оформить заказ · ${formatPrice(total)}',
-              maxLines: 1,
+              maxLines: 2,
+              textAlign: TextAlign.center,
               overflow: TextOverflow.ellipsis,
             ),
           ),

@@ -141,6 +141,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
+        // С кнопкой SnackBar по умолчанию не исчезает сам — закрываем через 4 с.
+        persist: false,
         content: Text(added ? 'Добавлено' : 'Больше нет в наличии'),
         action: added
             ? SnackBarAction(
@@ -522,32 +524,25 @@ class _BottomBar extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
           child: Row(
             children: [
-              Flexible(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Цена',
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Цена',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
-                    FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        formatPrice(product.price),
-                        maxLines: 1,
-                        style: priceStyle(context),
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
+                  Text(
+                    formatPrice(product.price),
+                    maxLines: 1,
+                    style: priceStyle(context),
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 16),
               Expanded(
-                flex: 2,
                 child: FilledButton.icon(
                   onPressed: product.inStock ? onAdd : null,
                   icon: const Icon(Icons.shopping_bag_outlined),

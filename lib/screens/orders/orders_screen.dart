@@ -48,7 +48,12 @@ class _OrderCard extends StatelessWidget {
         shape: const Border(),
         collapsedShape: const Border(),
         tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        title: Text(order.id, style: theme.textTheme.titleMedium),
+        // Номер заказа не переносим посреди цифр — при нехватке места уменьшаем.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(order.id, style: theme.textTheme.titleMedium),
+        ),
         subtitle: Text(
           '${formatDate(order.createdAt)} · ${order.itemCount} шт.\n'
           '${order.method == DeliveryMethod.pickup ? 'Самовывоз' : 'Доставка'}',
@@ -68,12 +73,7 @@ class _OrderCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      formatPrice(item.total),
-                      textAlign: TextAlign.end,
-                    ),
-                  ),
+                  Text(formatPrice(item.total)),
                 ],
               ),
             ),

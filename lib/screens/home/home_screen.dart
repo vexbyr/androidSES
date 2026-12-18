@@ -94,6 +94,8 @@ class _HomeScreenState extends State<HomeScreen> {
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
+        // С кнопкой SnackBar по умолчанию не исчезает сам — закрываем через 4 с.
+        persist: false,
         content: Text(added ? 'Добавлено в корзину' : 'Больше нет в наличии'),
         action: added
             ? SnackBarAction(
