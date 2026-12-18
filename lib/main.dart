@@ -17,18 +17,12 @@ Future<void> main() async {
   // Хранилище читаем до runApp: корзина и тема готовы к первому кадру.
   StorageService storage;
   try {
-    storage = await StorageService.create();
+    storage = await StorageService.create().timeout(const Duration(seconds: 3));
   } catch (_) {
     storage = StorageService(null);
   }
   final api = ApiService();
   final auth = AuthProvider(AuthService(), SecureStorageService());
-  try {
-    // Таймаут: зависшее защищённое хранилище не должно держать сплэш.
-    await auth.restore().timeout(const Duration(seconds: 3));
-  } catch (_) {
-    // Без сессии приложение работает как гостевое.
-  }
   runApp(
     MultiProvider(
       providers: [
@@ -46,4 +40,11 @@ Future<void> main() async {
       child: const NarxozStoreApp(),
     ),
   );
+  // Сессию восстанавливаем уже после первого кадра: защищённое хранилище
+  // может отвечать медленно, и это не должно задерживать запуск.
+  try {
+    await auth.restore().timeout(const Duration(seconds: 3));
+  } catch (_) {
+    // Без сессии приложение работает как гостевое.
+  }
 }
