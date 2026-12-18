@@ -84,6 +84,8 @@ class _CartTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    // Миниатюра растёт вместе с размером шрифта, но не больше 110.
+    final thumb = MediaQuery.textScalerOf(context).scale(72).clamp(72.0, 110.0);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(10),
@@ -93,8 +95,8 @@ class _CartTile extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: SizedBox(
-                width: 72,
-                height: 72,
+                width: thumb,
+                height: thumb,
                 child: ProductImage(url: item.product.thumbnail),
               ),
             ),
