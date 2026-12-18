@@ -185,8 +185,10 @@ class _CategoryChips extends StatelessWidget {
     final selected = context.select<ProductProvider, String?>(
       (p) => p.selectedCategory,
     );
+    // Высота растёт вместе с размером шрифта, иначе чипы обрезаются.
+    final height = MediaQuery.textScalerOf(context).scale(48).clamp(48.0, 84.0);
     return SizedBox(
-      height: 48,
+      height: height,
       child: ListView(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
