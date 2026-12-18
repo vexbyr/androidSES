@@ -5,6 +5,7 @@ import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/loading_view.dart';
+import '../../widgets/product_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,13 +15,30 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
+    _scrollController.addListener(_onScroll);
     // read в обработчике, после первого кадра: build ещё не закончен.
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<ProductProvider>().loadProducts();
+      final provider = context.read<ProductProvider>();
+      if (provider.state == LoadState.idle) provider.loadProducts();
     });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    final position = _scrollController.position;
+    if (position.pixels > position.maxScrollExtent - 300) {
+      context.read<ProductProvider>().loadMore();
+    }
   }
 
   @override
@@ -35,14 +53,43 @@ class _HomeScreenState extends State<HomeScreen> {
             message: provider.error,
             onRetry: () => context.read<ProductProvider>().loadProducts(),
           ),
-          LoadState.success => ListView.builder(
-            itemCount: provider.products.length,
-            itemBuilder: (context, i) => ListTile(
-              title: Text(
-                provider.products[i].title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
+          LoadState.success => RefreshIndicator(
+            onRefresh: () =>
+                context.read<ProductProvider>().loadProducts(silent: true),
+            child: CustomScrollView(
+              controller: _scrollController,
+              // Без этого на коротком списке нельзя потянуть для обновления.
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                if (provider.products.isEmpty)
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(child: Text('Товаров пока нет')),
+                  )
+                else
+                  SliverPadding(
+                    padding: const EdgeInsets.all(12),
+                    sliver: SliverGrid.builder(
+                      gridDelegate:
+                          const SliverGridDelegateWithMaxCrossAxisExtent(
+                            maxCrossAxisExtent: 220,
+                            mainAxisSpacing: 12,
+                            crossAxisSpacing: 12,
+                            childAspectRatio: 0.68,
+                          ),
+                      itemCount: provider.visibleProducts.length,
+                      itemBuilder: (context, i) =>
+                          ProductCard(product: provider.visibleProducts[i]),
+                    ),
+                  ),
+                if (provider.hasMore)
+                  const SliverToBoxAdapter(
+                    child: Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Center(child: CircularProgressIndicator()),
+                    ),
+                  ),
+              ],
             ),
           ),
         },

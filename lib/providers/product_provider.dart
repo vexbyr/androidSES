@@ -12,10 +12,24 @@ class ProductProvider extends ChangeNotifier {
   LoadState _state = LoadState.idle;
   List<Product> _products = [];
   String _error = '';
+  int _visibleCount = _pageSize;
+
+  /// Сколько товаров показываем за раз; остальные подгружаются при прокрутке.
+  static const int _pageSize = 10;
 
   LoadState get state => _state;
   List<Product> get products => _products;
   String get error => _error;
+
+  /// Часть списка, которая сейчас показана на экране.
+  List<Product> get visibleProducts => _products.take(_visibleCount).toList();
+  bool get hasMore => _visibleCount < _products.length;
+
+  void loadMore() {
+    if (!hasMore) return;
+    _visibleCount += _pageSize;
+    notifyListeners();
+  }
 
   /// Первая загрузка и «Повторить». [silent] не показывает спиннер (для pull-to-refresh).
   Future<void> loadProducts({bool silent = false}) async {
@@ -25,6 +39,7 @@ class ProductProvider extends ChangeNotifier {
     }
     try {
       _products = await _api.fetchProducts();
+      _visibleCount = _pageSize;
       _error = '';
       _state = LoadState.success;
     } on ApiException catch (e) {
