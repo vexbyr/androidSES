@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
 
 import '../models/product.dart';
+import '../utils/constants.dart';
 import '../utils/format.dart';
+import 'discount_badge.dart';
+import 'pressable.dart';
 import 'product_image.dart';
 
+/// Карточка товара в сетке: фото на светлой подложке, сердечко, скидка,
+/// название в две строки, цена и кнопка «+» быстрого добавления.
 class ProductCard extends StatelessWidget {
   const ProductCard({
     super.key,
     required this.product,
     this.onTap,
     this.topRight,
+    this.onQuickAdd,
   });
 
   final Product product;
@@ -18,51 +24,79 @@ class ProductCard extends StatelessWidget {
   /// Слот в правом верхнем углу фото (кнопка «в избранное»).
   final Widget? topRight;
 
+  /// Нажатие на «+». Если null, кнопка не показывается.
+  final VoidCallback? onQuickAdd;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
+    final colors = theme.colorScheme;
+    return Pressable(
+      onTap: onTap,
+      child: Card(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Тот же tag используется на экране товара: так работает Hero.
-                  Hero(
-                    tag: 'product-${product.id}',
-                    child: ProductImage(url: product.thumbnail),
-                  ),
-                  if (!product.inStock)
-                    ColoredBox(
-                      color: Colors.black54,
-                      child: Center(
-                        child: Text(
-                          'Нет в наличии',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.labelLarge?.copyWith(
-                            color: Colors.white,
-                          ),
+              child: Padding(
+                padding: const EdgeInsets.all(6),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: ColoredBox(
+                    color: colors.surfaceContainer,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // Тот же tag используется на экране товара: так работает Hero.
+                        Hero(
+                          tag: 'product-${product.id}',
+                          child: ProductImage(url: product.thumbnail),
                         ),
-                      ),
+                        if (!product.inStock)
+                          ColoredBox(
+                            color: Colors.black54,
+                            child: Center(
+                              child: Text(
+                                'Нет в наличии',
+                                textAlign: TextAlign.center,
+                                style: theme.textTheme.labelLarge?.copyWith(
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                        if (product.hasDiscount)
+                          Positioned(
+                            left: 8,
+                            top: 8,
+                            child: DiscountBadge(
+                              percent: product.discountPercent,
+                            ),
+                          ),
+                        if (topRight case final corner?)
+                          Positioned(right: 2, top: 2, child: corner),
+                        if (onQuickAdd case final add? when product.inStock)
+                          Positioned(
+                            right: 6,
+                            bottom: 6,
+                            child: IconButton.filled(
+                              tooltip: 'Быстро в корзину',
+                              onPressed: add,
+                              style: IconButton.styleFrom(
+                                backgroundColor: colors.onSurface,
+                                foregroundColor: colors.surface,
+                              ),
+                              icon: const Icon(Icons.add),
+                            ),
+                          ),
+                      ],
                     ),
-                  if (product.hasDiscount)
-                    Positioned(
-                      left: 8,
-                      top: 8,
-                      child: _DiscountBadge(percent: product.discountPercent),
-                    ),
-                  if (topRight case final corner?)
-                    Positioned(right: 4, top: 4, child: corner),
-                ],
+                  ),
+                ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
+              padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -93,15 +127,13 @@ class ProductCard extends StatelessWidget {
                     children: [
                       Text(
                         formatPrice(product.price),
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: theme.colorScheme.primary,
-                        ),
+                        style: priceStyle(context),
                       ),
                       if (product.hasDiscount)
                         Text(
                           formatPrice(product.oldPrice ?? 0),
                           style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurfaceVariant,
                             decoration: TextDecoration.lineThrough,
                           ),
                         ),
@@ -117,27 +149,11 @@ class ProductCard extends StatelessWidget {
   }
 }
 
-class _DiscountBadge extends StatelessWidget {
-  const _DiscountBadge({required this.percent});
-
-  final int percent;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      decoration: BoxDecoration(
-        color: Colors.amber.shade700,
-        borderRadius: BorderRadius.circular(6),
-      ),
-      child: Text(
-        '-$percent%',
-        style: const TextStyle(
-          color: Colors.black,
-          fontWeight: FontWeight.bold,
-          fontSize: 12,
-        ),
-      ),
-    );
-  }
+/// Цена жирным шрифтом Unbounded (в нём есть знак ₸).
+TextStyle? priceStyle(BuildContext context, {bool large = false}) {
+  final text = Theme.of(context).textTheme;
+  return (large ? text.headlineSmall : text.titleSmall)?.copyWith(
+    fontFamily: kFontDisplay,
+    fontWeight: FontWeight.w700,
+  );
 }

@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'providers/theme_provider.dart';
 import 'router/app_router.dart';
-import 'utils/constants.dart';
+import 'utils/app_theme.dart';
 
 class NarxozStoreApp extends StatelessWidget {
   const NarxozStoreApp({super.key});
@@ -13,12 +13,8 @@ class NarxozStoreApp extends StatelessWidget {
     final mode = context.select<ThemeProvider, ThemeMode>((t) => t.mode);
     return MaterialApp.router(
       title: 'Narxoz Store',
-      theme: ThemeData(colorSchemeSeed: kBrandColor, useMaterial3: true),
-      darkTheme: ThemeData(
-        colorSchemeSeed: kBrandColor,
-        brightness: Brightness.dark,
-        useMaterial3: true,
-      ),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
       themeMode: mode,
       routerConfig: appRouter,
     );

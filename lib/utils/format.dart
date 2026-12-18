@@ -20,3 +20,9 @@ double cardAspectRatio(BuildContext context) {
   final scale = MediaQuery.textScalerOf(context).scale(1);
   return 0.68 / (1 + (scale - 1) * 0.6);
 }
+
+/// 18.12.2026, 14:05
+String formatDate(DateTime d) {
+  String two(int v) => v.toString().padLeft(2, '0');
+  return '${two(d.day)}.${two(d.month)}.${d.year}, ${two(d.hour)}:${two(d.minute)}';
+}

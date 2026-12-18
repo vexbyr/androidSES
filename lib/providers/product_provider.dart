@@ -24,6 +24,10 @@ class ProductProvider extends ChangeNotifier {
   List<Product> get products => _products;
   String get error => _error;
 
+  /// Последняя ошибка — отсутствие сети (для иконки Wi-Fi на экране ошибки).
+  bool get isOffline => _offline;
+  bool _offline = false;
+
   /// slug -> название категории.
   Map<String, String> get categories => _categories;
   String get query => _query;
@@ -41,6 +45,13 @@ class ProductProvider extends ChangeNotifier {
       return p.title.toLowerCase().contains(q) ||
           p.description.toLowerCase().contains(q);
     }).toList();
+  }
+
+  /// «Хиты»: товары в наличии с самым высоким рейтингом.
+  List<Product> get hits {
+    final list = _products.where((p) => p.inStock).toList()
+      ..sort((a, b) => b.rating.compareTo(a.rating));
+    return list.take(8).toList();
   }
 
   /// Часть отфильтрованного списка, которая сейчас показана на экране.
@@ -79,15 +90,18 @@ class ProductProvider extends ChangeNotifier {
       _visibleCount = _pageSize;
       await _loadCategories();
       _error = '';
+      _offline = false;
       _state = LoadState.success;
     } on ApiException catch (e) {
       _error = e.message;
+      _offline = e.offline;
       // При тихом обновлении оставляем старый список, если он уже есть.
       _state = silent && _products.isNotEmpty
           ? LoadState.success
           : LoadState.error;
     } catch (_) {
       _error = 'Что-то пошло не так. Попробуйте ещё раз.';
+      _offline = false;
       _state = LoadState.error;
     }
     notifyListeners();

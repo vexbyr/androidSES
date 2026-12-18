@@ -31,19 +31,26 @@ void main() {
     await startApp(tester);
     await pumpUntilFound(tester, find.byType(ProductCard));
     expect(find.byType(ProductCard), findsWidgets);
-    expect(find.text('Худи Narxoz Classic'), findsOneWidget);
+    // Товар может быть и в «Хитах», и в общей сетке.
+    expect(find.text('Худи Narxoz Classic'), findsWidgets);
   });
 
   testWidgets('товар → размер → в корзину → бейдж = 1', (tester) async {
     await startApp(tester);
     await pumpUntilFound(tester, find.byType(ProductCard));
 
-    await tester.tap(find.text('Худи Narxoz Classic'));
-    await tester.pumpAndSettle();
-    expect(find.text('Размер'), findsOneWidget);
+    // .last — карточка в общей сетке (первая может быть в «Хитах» за краем экрана).
+    // pumpAndSettle не подходит: промо-карусель и skeleton анимируются бесконечно.
+    final card = find.text('Худи Narxoz Classic').last;
+    await tester.ensureVisible(card);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(card);
+    await pumpUntilFound(tester, find.text('Размер'));
+    await tester.pump(const Duration(milliseconds: 500));
 
+    await tester.ensureVisible(find.text('M'));
     await tester.tap(find.text('M'));
-    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     await tester.tap(find.text('В корзину'));
     await tester.pump(const Duration(milliseconds: 500));
 
@@ -54,11 +61,11 @@ void main() {
     );
   });
 
-  testWidgets('переключение темы в настройках', (tester) async {
+  testWidgets('переключение темы в профиле', (tester) async {
     await startApp(tester);
     await pumpUntilFound(tester, find.byType(ProductCard));
 
-    await tester.tap(find.text('Настройки'));
+    await tester.tap(find.text('Профиль'));
     await tester.pumpAndSettle();
     expect(
       Theme.of(tester.element(find.text('Тёмная тема'))).brightness,
