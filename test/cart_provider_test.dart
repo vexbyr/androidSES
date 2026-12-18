@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:narxoz_store/models/product.dart';
 import 'package:narxoz_store/providers/cart_provider.dart';
+import 'package:narxoz_store/services/storage_service.dart';
 
 Product _product(String id, {num price = 1000, int stock = 5}) =>
     Product.fromJson({'id': id, 'title': id, 'price': price, 'stock': stock});
@@ -67,5 +69,27 @@ void main() {
     cart.increment('a|');
     cart.remove('a|');
     expect(calls, 3);
+  });
+
+  test('корзина сохраняется и восстанавливается после «перезапуска»', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final first = CartProvider(storage: StorageService(prefs));
+    first.add(_product('a', price: 18990), size: 'L');
+    first.add(_product('a', price: 18990), size: 'L');
+    await Future<void>.delayed(Duration.zero);
+
+    // Новый провайдер на тех же prefs — как после перезапуска приложения.
+    final second = CartProvider(storage: StorageService(prefs));
+    expect(second.items.single.quantity, 2);
+    expect(second.items.single.size, 'L');
+    expect(second.totalPrice, 37980);
+  });
+
+  test('битые данные в prefs не роняют загрузку', () async {
+    SharedPreferences.setMockInitialValues({'cart_items': '{не json'});
+    final prefs = await SharedPreferences.getInstance();
+    final cart = CartProvider(storage: StorageService(prefs));
+    expect(cart.isEmpty, isTrue);
   });
 }

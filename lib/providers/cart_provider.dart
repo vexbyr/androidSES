@@ -2,10 +2,16 @@ import 'package:flutter/foundation.dart';
 
 import '../models/cart_item.dart';
 import '../models/product.dart';
+import '../services/storage_service.dart';
 
 class CartProvider extends ChangeNotifier {
-  CartProvider();
+  /// [storage] необязателен: без него корзина живёт только в памяти (так проще тестировать).
+  CartProvider({StorageService? storage}) : _storage = storage {
+    // Восстанавливаем корзину сразу в конструкторе, до первого кадра.
+    _items.addAll(storage?.loadCart() ?? const []);
+  }
 
+  final StorageService? _storage;
   final List<CartItem> _items = [];
 
   List<CartItem> get items => List.unmodifiable(_items);
@@ -66,7 +72,9 @@ class CartProvider extends ChangeNotifier {
     _changed();
   }
 
+  /// Каждое изменение сразу пишем на диск, чтобы корзина пережила перезапуск.
   void _changed() {
+    _storage?.saveCart(_items).catchError((_) {});
     notifyListeners();
   }
 }
