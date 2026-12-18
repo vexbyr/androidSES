@@ -82,6 +82,22 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         extendBodyBehindAppBar: product != null,
         appBar: AppBar(
           backgroundColor: product != null ? Colors.transparent : null,
+          // Лёгкая тень сверху: при прокрутке текст не сливается
+          // со статус-баром и круглыми кнопками.
+          flexibleSpace: product == null
+              ? null
+              : DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.black.withValues(alpha: 0.35),
+                        Colors.black.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
+                ),
           automaticallyImplyLeading: false,
           leading: _RoundButton(
             child: IconButton(
