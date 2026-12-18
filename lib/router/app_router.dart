@@ -12,6 +12,44 @@ import '../screens/profile/login_screen.dart';
 import '../screens/profile/profile_screen.dart';
 import '../widgets/main_shell.dart';
 
+/// Экраны поверх вкладок въезжают справа с лёгким затуханием.
+/// Hero работает и с такой страницей: это тоже PageRoute.
+CustomTransitionPage<void> _slidePage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 320),
+    reverseTransitionDuration: const Duration(milliseconds: 260),
+    transitionsBuilder: (context, animation, secondary, child) {
+      final curved = CurvedAnimation(
+        parent: animation,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      );
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween(
+            begin: const Offset(0.12, 0),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
+/// Экран «Заказ оформлен» просто проявляется.
+CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionsBuilder: (context, animation, secondary, child) =>
+        FadeTransition(opacity: animation, child: child),
+  );
+}
+
 final GlobalKey<NavigatorState> _rootKey = GlobalKey<NavigatorState>();
 
 /// Маршруты приложения. Путь /product/:id совпадает с deep link
@@ -50,32 +88,37 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '/product/:id',
       parentNavigatorKey: _rootKey,
-      builder: (context, state) {
+      pageBuilder: (context, state) {
         final id = state.pathParameters['id'] ?? '';
         // Ключ по id: при новой ссылке на другой товар State создаётся заново.
-        return ProductDetailScreen(key: ValueKey(id), productId: id);
+        return _slidePage(
+          state,
+          ProductDetailScreen(key: ValueKey(id), productId: id),
+        );
       },
     ),
     GoRoute(
       path: '/checkout',
       parentNavigatorKey: _rootKey,
-      builder: (_, _) => const CheckoutScreen(),
+      pageBuilder: (_, state) => _slidePage(state, const CheckoutScreen()),
     ),
     GoRoute(
       path: '/order/:id',
       parentNavigatorKey: _rootKey,
-      builder: (context, state) =>
-          OrderSuccessScreen(orderId: state.pathParameters['id'] ?? ''),
+      pageBuilder: (context, state) => _fadePage(
+        state,
+        OrderSuccessScreen(orderId: state.pathParameters['id'] ?? ''),
+      ),
     ),
     GoRoute(
       path: '/orders',
       parentNavigatorKey: _rootKey,
-      builder: (_, _) => const OrdersScreen(),
+      pageBuilder: (_, state) => _slidePage(state, const OrdersScreen()),
     ),
     GoRoute(
       path: '/login',
       parentNavigatorKey: _rootKey,
-      builder: (_, _) => const LoginScreen(),
+      pageBuilder: (_, state) => _slidePage(state, const LoginScreen()),
     ),
   ],
   errorBuilder: (context, state) => Scaffold(

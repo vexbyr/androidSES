@@ -11,6 +11,7 @@ import '../../utils/debouncer.dart';
 import '../../utils/format.dart';
 import '../../widgets/category_chips.dart';
 import '../../widgets/error_view.dart';
+import '../../widgets/fade_slide_in.dart';
 import '../../widgets/favorite_button.dart';
 import '../../widgets/product_card.dart';
 import '../../widgets/promo_carousel.dart';
@@ -224,11 +225,15 @@ class _HomeScreenState extends State<HomeScreen> {
             itemCount: products.length,
             itemBuilder: (context, i) {
               final product = products[i];
-              return ProductCard(
-                product: product,
-                topRight: FavoriteButton(productId: product.id),
-                onTap: () => context.push('/product/${product.id}'),
-                onQuickAdd: () => _quickAdd(product),
+              return FadeSlideIn(
+                key: ValueKey(product.id),
+                index: i,
+                child: ProductCard(
+                  product: product,
+                  topRight: FavoriteButton(productId: product.id),
+                  onTap: () => context.push('/product/${product.id}'),
+                  onQuickAdd: () => _quickAdd(product),
+                ),
               );
             },
           ),

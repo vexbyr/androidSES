@@ -13,6 +13,7 @@ import '../../widgets/error_view.dart';
 import '../../widgets/favorite_button.dart';
 import '../../widgets/loading_view.dart';
 import '../../widgets/product_card.dart';
+import '../../widgets/state_switcher.dart';
 
 class FavoritesScreen extends StatefulWidget {
   const FavoritesScreen({super.key});
@@ -63,38 +64,42 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Избранное')),
       body: SafeArea(
-        child: switch (products.state) {
-          LoadState.idle || LoadState.loading => const LoadingView(),
-          LoadState.error => ErrorView(
-            message: products.error,
-            onRetry: () => context.read<ProductProvider>().loadProducts(),
-          ),
-          LoadState.success =>
-            favorites.isEmpty
-                ? EmptyState(
-                    icon: Icons.favorite_border_rounded,
-                    title: 'Здесь пока пусто',
-                    text: 'Нажмите на сердечко у товара — он появится здесь.',
-                    action: 'В каталог',
-                    onAction: () => context.go('/'),
-                  )
-                : GridView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
-                      maxCrossAxisExtent: 240,
-                      mainAxisSpacing: 14,
-                      crossAxisSpacing: 14,
-                      childAspectRatio: cardAspectRatio(context),
+        child: StateSwitcher(
+          stateKey: products.state,
+          child: switch (products.state) {
+            LoadState.idle || LoadState.loading => const LoadingView(),
+            LoadState.error => ErrorView(
+              message: products.error,
+              onRetry: () => context.read<ProductProvider>().loadProducts(),
+            ),
+            LoadState.success =>
+              favorites.isEmpty
+                  ? EmptyState(
+                      icon: Icons.favorite_border_rounded,
+                      title: 'Здесь пока пусто',
+                      text: 'Нажмите на сердечко у товара — он появится здесь.',
+                      action: 'В каталог',
+                      onAction: () => context.go('/'),
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                      gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: 240,
+                        mainAxisSpacing: 14,
+                        crossAxisSpacing: 14,
+                        childAspectRatio: cardAspectRatio(context),
+                      ),
+                      itemCount: favorites.length,
+                      itemBuilder: (context, i) => ProductCard(
+                        product: favorites[i],
+                        onQuickAdd: () => _quickAdd(favorites[i]),
+                        topRight: FavoriteButton(productId: favorites[i].id),
+                        onTap: () =>
+                            context.push('/product/${favorites[i].id}'),
+                      ),
                     ),
-                    itemCount: favorites.length,
-                    itemBuilder: (context, i) => ProductCard(
-                      product: favorites[i],
-                      onQuickAdd: () => _quickAdd(favorites[i]),
-                      topRight: FavoriteButton(productId: favorites[i].id),
-                      onTap: () => context.push('/product/${favorites[i].id}'),
-                    ),
-                  ),
-        },
+          },
+        ),
       ),
     );
   }

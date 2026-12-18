@@ -15,6 +15,7 @@ import '../../widgets/image_carousel.dart';
 import '../../widgets/loading_view.dart';
 import '../../widgets/product_card.dart';
 import '../../widgets/rating_stars.dart';
+import '../../widgets/state_switcher.dart';
 
 class ProductDetailScreen extends StatefulWidget {
   const ProductDetailScreen({super.key, required this.productId});
@@ -103,15 +104,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         bottomNavigationBar: product == null
             ? null
             : _BottomBar(product: product, onAdd: () => _addToCart(product)),
-        body: product != null
-            ? _buildContent(context, product)
-            : switch (_state) {
-                LoadState.idle || LoadState.loading => const LoadingView(),
-                LoadState.error => ErrorView(message: _error, onRetry: _load),
-                LoadState.success => const Center(
-                  child: Text('Товар не найден'),
-                ),
-              },
+        body: StateSwitcher(
+          stateKey: product != null ? 'content' : _state,
+          child: product != null
+              ? _buildContent(context, product)
+              : switch (_state) {
+                  LoadState.idle || LoadState.loading => const LoadingView(),
+                  LoadState.error => ErrorView(message: _error, onRetry: _load),
+                  LoadState.success => const Center(
+                    child: Text('Товар не найден'),
+                  ),
+                },
+        ),
       ),
     );
   }
