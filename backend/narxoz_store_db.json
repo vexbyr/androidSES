@@ -1,0 +1,442 @@
+{
+  "products": {
+    "nx001": {
+      "id": "nx001",
+      "title": "Худи Narxoz Classic",
+      "description": "Тёплое худи из плотного футера 320 г/м² с вышитым логотипом Narxoz на груди. Свободный крой, капюшон на шнурке, карман-кенгуру.",
+      "category": "apparel",
+      "price": 18990,
+      "rating": 4.8,
+      "stock": 42,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Hoodie+Classic",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Hoodie+Classic",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Hoodie+Classic",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Hoodie+Classic"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "nx002": {
+      "id": "nx002",
+      "title": "Худи Narxoz Zip",
+      "description": "Худи на молнии с крупным принтом Narxoz на спине. Подходит для кампуса и спортзала.",
+      "category": "apparel",
+      "price": 21990,
+      "rating": 4.7,
+      "stock": 18,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Hoodie+Zip",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Hoodie+Zip",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Hoodie+Zip",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Hoodie+Zip"
+      ],
+      "oldPrice": 24990,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "nx003": {
+      "id": "nx003",
+      "title": "Футболка Narxoz Logo",
+      "description": "Базовая футболка из 100% хлопка с логотипом университета.",
+      "category": "apparel",
+      "price": 7990,
+      "rating": 4.6,
+      "stock": 120,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=T-shirt+Logo",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=T-shirt+Logo",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=T-shirt+Logo",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=T-shirt+Logo"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "nx004": {
+      "id": "nx004",
+      "title": "Футболка Learning Today",
+      "description": "Футболка с девизом университета «Learning today, leading tomorrow».",
+      "category": "apparel",
+      "price": 8490,
+      "rating": 4.5,
+      "stock": 64,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=T-shirt+Motto",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=T-shirt+Motto",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=T-shirt+Motto",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=T-shirt+Motto"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "nx005": {
+      "id": "nx005",
+      "title": "Свитшот Narxoz 1963",
+      "description": "Свитшот в стиле college с годом основания университета — 1963.",
+      "category": "apparel",
+      "price": 15990,
+      "rating": 4.9,
+      "stock": 30,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Sweatshirt+1963",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Sweatshirt+1963",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Sweatshirt+1963",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Sweatshirt+1963"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "nx006": {
+      "id": "nx006",
+      "title": "Бомбер Narxoz Varsity",
+      "description": "Бомбер в университетском стиле с кожаными рукавами и нашивками.",
+      "category": "apparel",
+      "price": 29990,
+      "rating": 4.8,
+      "stock": 9,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Varsity+Bomber",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Varsity+Bomber",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Varsity+Bomber",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Varsity+Bomber"
+      ],
+      "oldPrice": 34990,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "nx007": {
+      "id": "nx007",
+      "title": "Кепка Narxoz",
+      "description": "Бейсболка с вышитым логотипом, регулируемый размер.",
+      "category": "apparel",
+      "price": 5990,
+      "rating": 4.4,
+      "stock": 75,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Cap",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Cap",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Cap",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Cap"
+      ]
+    },
+    "nx008": {
+      "id": "nx008",
+      "title": "Шапка-бини Narxoz",
+      "description": "Вязаная шапка с нашивкой Narxoz. Тёплая, для алматинской зимы.",
+      "category": "apparel",
+      "price": 4990,
+      "rating": 4.6,
+      "stock": 50,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Beanie",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Beanie",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Beanie",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Beanie"
+      ]
+    },
+    "nx009": {
+      "id": "nx009",
+      "title": "Шоппер Narxoz",
+      "description": "Хлопковая сумка-шоппер, вмещает ноутбук до 15 дюймов.",
+      "category": "accessories",
+      "price": 3990,
+      "rating": 4.7,
+      "stock": 200,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Tote+Bag",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Tote+Bag",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Tote+Bag",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Tote+Bag"
+      ]
+    },
+    "nx010": {
+      "id": "nx010",
+      "title": "Рюкзак Narxoz Campus",
+      "description": "Городской рюкзак с отделением для ноутбука и USB-портом.",
+      "category": "accessories",
+      "price": 19990,
+      "rating": 4.8,
+      "stock": 25,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Backpack",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Backpack",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Backpack",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Backpack"
+      ],
+      "oldPrice": 22990
+    },
+    "nx011": {
+      "id": "nx011",
+      "title": "Термокружка Narxoz",
+      "description": "Термокружка 450 мл, держит тепло до 6 часов.",
+      "category": "accessories",
+      "price": 6490,
+      "rating": 4.5,
+      "stock": 60,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Thermo+Mug",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Thermo+Mug",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Thermo+Mug",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Thermo+Mug"
+      ]
+    },
+    "nx012": {
+      "id": "nx012",
+      "title": "Бутылка для воды Narxoz",
+      "description": "Многоразовая бутылка 700 мл из тритана.",
+      "category": "accessories",
+      "price": 4490,
+      "rating": 4.3,
+      "stock": 90,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Bottle",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Bottle",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Bottle",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Bottle"
+      ]
+    },
+    "nx013": {
+      "id": "nx013",
+      "title": "Набор значков Narxoz",
+      "description": "Пять металлических значков с символикой университета.",
+      "category": "accessories",
+      "price": 1990,
+      "rating": 4.6,
+      "stock": 150,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Pins+Set",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Pins+Set",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Pins+Set",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Pins+Set"
+      ]
+    },
+    "nx014": {
+      "id": "nx014",
+      "title": "Ланъярд Narxoz",
+      "description": "Шнурок для студенческого пропуска с карабином.",
+      "category": "accessories",
+      "price": 1490,
+      "rating": 4.2,
+      "stock": 300,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Lanyard",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Lanyard",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Lanyard",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Lanyard"
+      ]
+    },
+    "nx015": {
+      "id": "nx015",
+      "title": "Носки Narxoz",
+      "description": "Хлопковые носки с принтом, 2 пары в наборе.",
+      "category": "accessories",
+      "price": 2490,
+      "rating": 4.4,
+      "stock": 110,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Socks",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Socks",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Socks",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Socks"
+      ],
+      "sizes": [
+        "36-39",
+        "40-43",
+        "44-46"
+      ]
+    },
+    "nx016": {
+      "id": "nx016",
+      "title": "Зонт Narxoz",
+      "description": "Складной зонт с автоматическим открыванием.",
+      "category": "accessories",
+      "price": 8990,
+      "rating": 4.5,
+      "stock": 35,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Umbrella",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Umbrella",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Umbrella",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Umbrella"
+      ]
+    },
+    "nx017": {
+      "id": "nx017",
+      "title": "Блокнот Narxoz A5",
+      "description": "Блокнот в точку, 120 листов, твёрдая обложка.",
+      "category": "stationery",
+      "price": 2990,
+      "rating": 4.7,
+      "stock": 180,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Notebook+A5",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Notebook+A5",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Notebook+A5",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Notebook+A5"
+      ]
+    },
+    "nx018": {
+      "id": "nx018",
+      "title": "Ручка Narxoz",
+      "description": "Металлическая шариковая ручка с гравировкой.",
+      "category": "stationery",
+      "price": 990,
+      "rating": 4.1,
+      "stock": 500,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Pen",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Pen",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Pen",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Pen"
+      ]
+    },
+    "nx019": {
+      "id": "nx019",
+      "title": "Планер студента Narxoz",
+      "description": "Недатированный планер на учебный год с расписанием сессий.",
+      "category": "stationery",
+      "price": 4990,
+      "rating": 4.8,
+      "stock": 70,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Planner",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Planner",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Planner",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Planner"
+      ],
+      "oldPrice": 5990
+    },
+    "nx020": {
+      "id": "nx020",
+      "title": "Стикерпак Narxoz",
+      "description": "20 виниловых стикеров для ноутбука.",
+      "category": "stationery",
+      "price": 1490,
+      "rating": 4.6,
+      "stock": 240,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Stickers",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Stickers",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Stickers",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Stickers"
+      ]
+    },
+    "nx021": {
+      "id": "nx021",
+      "title": "Курс подготовки к IELTS",
+      "description": "8-недельный курс в языковом центре: 3 занятия в неделю, пробный тест в конце.",
+      "category": "services",
+      "price": 45000,
+      "rating": 4.9,
+      "stock": 20,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=IELTS+Course",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=IELTS+Course",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=IELTS+Course",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=IELTS+Course"
+      ]
+    },
+    "nx022": {
+      "id": "nx022",
+      "title": "Абонемент в спортзал (месяц)",
+      "description": "Безлимитное посещение спортзала университета в течение 30 дней.",
+      "category": "services",
+      "price": 12000,
+      "rating": 4.6,
+      "stock": 100,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Gym+Pass",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Gym+Pass",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Gym+Pass",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Gym+Pass"
+      ]
+    },
+    "nx023": {
+      "id": "nx023",
+      "title": "Коворкинг (1 час)",
+      "description": "Место в коворкинге с Wi-Fi и розетками. Цена за час.",
+      "category": "services",
+      "price": 1500,
+      "rating": 4.5,
+      "stock": 999,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Coworking",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Coworking",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Coworking",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Coworking"
+      ]
+    },
+    "nx024": {
+      "id": "nx024",
+      "title": "Печать и брошюровка диплома",
+      "description": "Печать до 100 страниц, твёрдый переплёт с тиснением.",
+      "category": "services",
+      "price": 9000,
+      "rating": 4.7,
+      "stock": 999,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Diploma+Print",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Diploma+Print",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Diploma+Print",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Diploma+Print"
+      ]
+    },
+    "nx025": {
+      "id": "nx025",
+      "title": "Именная гравировка",
+      "description": "Гравировка имени на кружке, ручке или бутылке.",
+      "category": "services",
+      "price": 2500,
+      "rating": 4.4,
+      "stock": 999,
+      "thumbnail": "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Engraving",
+      "images": [
+        "https://placehold.co/800x800/B71C1C/FFFFFF/png?text=Engraving",
+        "https://placehold.co/800x800/1F1F1F/FFFFFF/png?text=Engraving",
+        "https://placehold.co/800x800/F5F5F5/B71C1C/png?text=Engraving"
+      ]
+    }
+  },
+  "categories": {
+    "apparel": {
+      "slug": "apparel",
+      "name": "Одежда"
+    },
+    "accessories": {
+      "slug": "accessories",
+      "name": "Аксессуары"
+    },
+    "stationery": {
+      "slug": "stationery",
+      "name": "Канцелярия"
+    },
+    "services": {
+      "slug": "services",
+      "name": "Услуги"
+    }
+  }
+}
