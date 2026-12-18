@@ -27,12 +27,14 @@ class Product {
   final List<String> sizes;
 
   bool get inStock => stock > 0;
-  bool get hasDiscount => oldPrice != null && oldPrice! > price;
+  bool get hasDiscount => (oldPrice ?? 0) > price;
   bool get hasSizes => sizes.isNotEmpty;
 
   /// Скидка в процентах для бейджа.
-  int get discountPercent =>
-      hasDiscount ? (((oldPrice! - price) / oldPrice!) * 100).round() : 0;
+  int get discountPercent {
+    final old = oldPrice ?? 0;
+    return old > price ? (((old - price) / old) * 100).round() : 0;
+  }
 
   factory Product.fromJson(Map<String, dynamic> json) {
     final images = List<String>.from(json['images'] ?? const []);
