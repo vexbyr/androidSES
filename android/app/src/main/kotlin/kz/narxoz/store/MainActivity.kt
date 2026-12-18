@@ -1,4 +1,4 @@
-package com.example.narxoz_store
+package kz.narxoz.store
 
 import io.flutter.embedding.android.FlutterActivity
 
