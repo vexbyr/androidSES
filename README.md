@@ -7,13 +7,19 @@ Flutter, платформа Android. Цены в тенге (₸), брендо�
 |---|---|---|
 | ![Каталог](docs/screenshots/home.png) | ![Товар](docs/screenshots/product.png) | ![Корзина](docs/screenshots/cart.png) |
 
-| Избранное | Тёмная тема | Нет сети |
+| Оформление | Избранное | Профиль |
 |---|---|---|
-| ![Избранное](docs/screenshots/favorites.png) | ![Тёмная тема](docs/screenshots/dark_theme.png) | ![Ошибка](docs/screenshots/offline_error.png) |
+| ![Оформление](docs/screenshots/checkout.png) | ![Избранное](docs/screenshots/favorites.png) | ![Профиль](docs/screenshots/profile.png) |
 
-Планшет: экран товара перестраивается в две колонки.
+| Тёмная тема | Товар (тёмная) | Нет сети |
+|---|---|---|
+| ![Тёмная тема](docs/screenshots/dark_theme.png) | ![Товар в тёмной теме](docs/screenshots/dark_product.png) | ![Нет сети](docs/screenshots/offline_error.png) |
 
-![Планшет](docs/screenshots/tablet.png)
+Планшет: каталог и экран товара в две колонки.
+
+![Планшет: каталог](docs/screenshots/tablet_home.png)
+
+![Планшет: товар](docs/screenshots/tablet.png)
 
 ## Возможности
 
