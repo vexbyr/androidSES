@@ -5,6 +5,7 @@ import '../screens/cart/cart_screen.dart';
 import '../screens/favorites/favorites_screen.dart';
 import '../screens/home/home_screen.dart';
 import '../screens/product_detail/product_detail_screen.dart';
+import '../screens/settings/login_screen.dart';
 import '../screens/settings/settings_screen.dart';
 import '../widgets/main_shell.dart';
 
@@ -51,6 +52,11 @@ final GoRouter appRouter = GoRouter(
       parentNavigatorKey: _rootKey,
       builder: (context, state) =>
           ProductDetailScreen(productId: state.pathParameters['id'] ?? ''),
+    ),
+    GoRoute(
+      path: '/login',
+      parentNavigatorKey: _rootKey,
+      builder: (_, _) => const LoginScreen(),
     ),
   ],
   errorBuilder: (context, state) => Scaffold(

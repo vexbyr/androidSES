@@ -19,3 +19,7 @@ const Color kBrandColor = Color(0xFFB71C1C);
 const String kPrefsTheme = 'theme_mode';
 const String kPrefsCart = 'cart_items';
 const String kPrefsFavorites = 'favorite_ids';
+
+/// Web API Key проекта Firebase (Project settings → General). Нужен только для входа.
+/// Пока пустой: экран входа сообщает, что вход не настроен.
+const String kFirebaseWebApiKey = '';
