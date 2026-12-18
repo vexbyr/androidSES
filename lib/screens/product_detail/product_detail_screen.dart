@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../../utils/constants.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -215,7 +218,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     color: Colors.black87,
                     fontWeight: FontWeight.bold,
                   ),
-                  backgroundColor: Colors.amber.shade700,
+                  backgroundColor: kAccentYellow,
                   visualDensity: VisualDensity.compact,
                 ),
               ],
@@ -226,7 +229,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             crossAxisAlignment: WrapCrossAlignment.center,
             spacing: 4,
             children: [
-              const Icon(Icons.star, color: Colors.amber, size: 20),
+              const Icon(Icons.star, color: kAccentYellow, size: 20),
               Text(product.rating.toStringAsFixed(1)),
               const SizedBox(width: 12),
               Text(

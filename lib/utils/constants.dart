@@ -7,8 +7,17 @@ const String kApiBaseUrl =
 /// Таймаут сетевых запросов.
 const Duration kRequestTimeout = Duration(seconds: 10);
 
-/// Брендовый цвет Нархоз.
-const Color kBrandColor = Color(0xFFB71C1C);
+/// Палитра «Campus Streetwear»: красный Нархоз, тёплый бежевый, почти чёрный.
+const Color kBrandColor = Color(0xFFC8102E);
+const Color kBeige = Color(0xFFF3EDE4);
+const Color kInk = Color(0xFF141414);
+
+/// Жёлтый для бейджа скидки и звёзд рейтинга: читается в обеих темах.
+const Color kAccentYellow = Color(0xFFFFC233);
+
+/// Шрифты лежат в assets/fonts (без сети, работают офлайн).
+const String kFontDisplay = 'Unbounded';
+const String kFontBody = 'Manrope';
 
 /// Ключи SharedPreferences.
 const String kPrefsTheme = 'theme_mode';

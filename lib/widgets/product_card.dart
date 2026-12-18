@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../utils/constants.dart';
+
 import '../models/product.dart';
 import '../utils/format.dart';
 import 'product_image.dart';
@@ -127,7 +129,7 @@ class _DiscountBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: Colors.amber.shade700,
+        color: kAccentYellow,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
