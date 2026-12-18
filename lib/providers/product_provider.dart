@@ -1,0 +1,50 @@
+import 'package:flutter/foundation.dart';
+
+import '../models/product.dart';
+import '../services/api_service.dart';
+import 'load_state.dart';
+
+class ProductProvider extends ChangeNotifier {
+  ProductProvider(this._api);
+
+  final ApiService _api;
+
+  LoadState _state = LoadState.idle;
+  List<Product> _products = [];
+  String _error = '';
+
+  LoadState get state => _state;
+  List<Product> get products => _products;
+  String get error => _error;
+
+  /// Первая загрузка и «Повторить». [silent] не показывает спиннер (для pull-to-refresh).
+  Future<void> loadProducts({bool silent = false}) async {
+    if (!silent) {
+      _state = LoadState.loading;
+      notifyListeners();
+    }
+    try {
+      _products = await _api.fetchProducts();
+      _error = '';
+      _state = LoadState.success;
+    } on ApiException catch (e) {
+      _error = e.message;
+      // При тихом обновлении оставляем старый список, если он уже есть.
+      _state = silent && _products.isNotEmpty
+          ? LoadState.success
+          : LoadState.error;
+    } catch (_) {
+      _error = 'Что-то пошло не так. Попробуйте ещё раз.';
+      _state = LoadState.error;
+    }
+    notifyListeners();
+  }
+
+  /// Товар по id: сначала ищем в загруженном списке, иначе спрашиваем сервер.
+  Future<Product?> findProduct(String id) async {
+    for (final p in _products) {
+      if (p.id == id) return p;
+    }
+    return _api.fetchProduct(id);
+  }
+}

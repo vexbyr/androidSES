@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home/home_screen.dart';
 import 'utils/constants.dart';
 
 class NarxozStoreApp extends StatelessWidget {
@@ -10,7 +11,7 @@ class NarxozStoreApp extends StatelessWidget {
     return MaterialApp(
       title: 'Narxoz Store',
       theme: ThemeData(colorSchemeSeed: kBrandColor, useMaterial3: true),
-      home: const Scaffold(body: Center(child: Text('Narxoz Store'))),
+      home: const HomeScreen(),
     );
   }
 }
