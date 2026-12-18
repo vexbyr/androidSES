@@ -9,6 +9,7 @@ import '../../providers/product_provider.dart';
 import '../../utils/format.dart';
 import '../../widgets/cart_badge.dart';
 import '../../widgets/error_view.dart';
+import '../../widgets/favorite_button.dart';
 import '../../widgets/image_carousel.dart';
 import '../../widgets/loading_view.dart';
 
@@ -59,6 +60,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       appBar: AppBar(
         title: Text(product?.title ?? 'Товар'),
         actions: [
+          if (product != null) FavoriteButton(productId: product.id),
           IconButton(
             tooltip: 'Корзина',
             icon: const CartBadge(icon: Icon(Icons.shopping_cart_outlined)),

@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../providers/load_state.dart';
 import '../../providers/product_provider.dart';
 import '../../widgets/error_view.dart';
+import '../../widgets/favorite_button.dart';
 import '../../widgets/loading_view.dart';
 import '../../widgets/product_card.dart';
 
@@ -83,6 +84,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         final product = provider.visibleProducts[i];
                         return ProductCard(
                           product: product,
+                          topRight: FavoriteButton(productId: product.id),
                           onTap: () => context.push('/product/${product.id}'),
                         );
                       },
